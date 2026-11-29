@@ -71,6 +71,7 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.exifinterface)
     implementation(libs.mediapipe.tasks.vision)
+    implementation(libs.tensorflow.lite)
     implementation(libs.youtube.player)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)

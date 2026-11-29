@@ -95,3 +95,26 @@ class SmartFillTest {
         assertTrue("sofa not included", (0 until h).none { y -> region[y * w + 15] })
     }
 }
+
+class EdgeTest {
+    @Test
+    fun sharpenEdges_movesACoarseBorderToTheRealEdge() {
+        // 40x10: wall (light grey) on x<23, ceiling (warmer white) on x>=23.
+        // The coarse region from the room model wrongly stops at x=18.
+        val w = 40; val h = 10
+        val px = IntArray(w * h) { i -> if (i % w < 23) 0xFFD8D8D8.toInt() else 0xFFF4EFE6.toInt() }
+        val coarse = BooleanArray(w * h) { it % w < 18 }
+        val sharp = RoomPainter.sharpenEdges(coarse, px, w, h, band = 6)
+        assertTrue("wall pixels up to the real edge", (0 until h).all { y -> sharp[y * w + 22] })
+        assertTrue("ceiling stays out", (0 until h).none { y -> sharp[y * w + 24] })
+    }
+
+    @Test
+    fun dilateAndErodeAreOpposites() {
+        val w = 12; val h = 12
+        val m = BooleanArray(w * h) { i -> (i % w) in 4..7 && (i / w) in 4..7 }
+        assertEquals(64, RoomPainter.dilate(m, w, h, 2).count { it })
+        assertEquals(0, RoomPainter.erode(m, w, h, 2).count { it })
+        assertEquals(16, RoomPainter.erode(RoomPainter.dilate(m, w, h, 2), w, h, 2).count { it })
+    }
+}

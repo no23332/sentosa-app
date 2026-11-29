@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.math.max
 
 /** Finds the region (a wall, or a piece of furniture) under a tapped point. */
 interface WallFinder : AutoCloseable {
@@ -39,8 +40,19 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
             .build(),
     ).also { segmenter = it }
 
-    /** Loads the model ahead of the first tap. */
-    suspend fun warmUp() = withContext(Dispatchers.Default) { mutex.withLock { runCatching { segmenter() } } }
+    private var scene: SceneSegmenter? = null
+    private var labels: ByteArray? = null
+
+    /** Loads both models and labels the room once, ahead of the first tap. */
+    suspend fun warmUp() = withContext(Dispatchers.Default) {
+        mutex.withLock {
+            runCatching { segmenter() }
+            runCatching {
+                val seg = scene ?: SceneSegmenter(appContext).also { scene = it }
+                labels = seg.labels(photo)
+            }.onFailure { android.util.Log.w("SentosaAI", "room model failed", it) }
+        }
+    }
 
     /** The photo, lightly blurred, for the smart fill. */
     private val smoothed by lazy {
@@ -50,12 +62,19 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
     }
 
     /**
-     * Asks the AI first. Plain walls are the hard case for this model (it is trained on
-     * objects), so when it doesn't return a wall-sized area the smart fill takes over.
+     * 1. The room model says what was tapped (wall, ceiling, floor, bed…); the region is
+     *    that thing only, so a white wall no longer runs into a white ceiling or bed.
+     * 2. Its outline is smoothed and then refined by colour, so the paint follows the real
+     *    edge. If the room model has no answer, the magic-touch AI
+     *    and the smart fill are used as before.
      */
     override suspend fun regionAt(x: Int, y: Int): BooleanArray? = withContext(Dispatchers.Default) {
         val w = photo.width
         val h = photo.height
+        val lab = labels
+        if (lab != null) {
+            sceneRegion(lab, w, h, x, y)?.let { return@withContext it }
+        }
         val ai = aiRegion(x, y)
         val aiSize = ai?.count { it } ?: 0
         if (ai != null && aiSize >= w * h * MIN_WALL_FRACTION) return@withContext ai
@@ -66,6 +85,37 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
             ai != null -> ai
             else -> null
         }
+    }
+
+    private fun sceneRegion(lab: ByteArray, w: Int, h: Int, x: Int, y: Int): BooleanArray? {
+        // class under the finger: majority in a small square, ignoring "other"
+        val votes = HashMap<Int, Int>()
+        for (dy in -4..4) for (dx in -4..4) {
+            val px = (x + dx).coerceIn(0, w - 1); val py = (y + dy).coerceIn(0, h - 1)
+            val v = lab[py * w + px].toInt() and 0xFF
+            if (v != 0) votes[v] = (votes[v] ?: 0) + 1
+        }
+        val cls = votes.maxByOrNull { it.value }?.key ?: return null
+        val classMask = BooleanArray(lab.size) { (lab[it].toInt() and 0xFF) == cls }
+        // start from the nearest pixel of that class (the tap may sit right on an edge)
+        var sx = x; var sy = y
+        if (!classMask[y * w + x]) {
+            loop@ for (r in 1..4) for (dy in -r..r) for (dx in -r..r) {
+                val px = x + dx; val py = y + dy
+                if (px in 0 until w && py in 0 until h && classMask[py * w + px]) { sx = px; sy = py; break@loop }
+            }
+        }
+        val component = RoomPainter.connectedRegion(classMask, w, h, sx, sy)
+        val compSize = component.count { it }
+        if (compSize < w * h / 500) return null
+
+        // the room model works at low resolution: soften its stair-step outline, then let
+        // the photo's own colours decide every pixel near the border
+        val region = RoomPainter.smoothOutline(component, w, h, r = max(3, w / 200))
+        val sharp = RoomPainter.sharpenEdges(region, smoothed, w, h, band = max(4, w / 110))
+            .let { RoomPainter.smoothOutline(it, w, h, r = max(2, w / 400)) } // remove stray specks
+        val refined = if (sharp[sy * w + sx]) RoomPainter.connectedRegion(sharp, w, h, sx, sy) else region
+        return if (refined.count { it } >= w * h / 500) refined else region
     }
 
     private suspend fun aiRegion(x: Int, y: Int): BooleanArray? = mutex.withLock {
@@ -84,7 +134,10 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
         }.getOrNull()
     }
 
-    override fun close() { segmenter?.close(); segmenter = null }
+    override fun close() {
+        segmenter?.close(); segmenter = null
+        scene?.close(); scene = null
+    }
 
     companion object {
         /** An AI result smaller than this share of the photo is not taken for a wall. */

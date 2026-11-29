@@ -12,6 +12,7 @@ browser = "1.10.0"
 exifinterface = "1.4.2"
 mediapipe = "1.2.3"
 youtubePlayer = "13.1.0"
+tflite = "2.17.0"
 junit = "4.13.2"
 
 [libraries]
@@ -31,6 +32,7 @@ androidx-splashscreen = { group = "androidx.core", name = "core-splashscreen", v
 androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
 mediapipe-tasks-vision = { group = "com.google.mediapipe", name = "tasks-vision", version.ref = "mediapipe" }
+tensorflow-lite = { group = "org.tensorflow", name = "tensorflow-lite", version.ref = "tflite" }
 youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "youtubePlayer" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 

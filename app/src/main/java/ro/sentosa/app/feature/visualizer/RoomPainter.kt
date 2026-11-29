@@ -67,7 +67,10 @@ object RoomPainter {
      * or a corner stops it), and every pixel must keep roughly the tapped colour's hue
      * (light and shadow may differ a lot, the hue may not).
      */
-    fun growRegion(smoothed: IntArray, w: Int, h: Int, sx: Int, sy: Int, localTol: Int = 12, hueTol: Float = 0.05f): BooleanArray {
+    fun growRegion(
+        smoothed: IntArray, w: Int, h: Int, sx: Int, sy: Int,
+        localTol: Int = 12, hueTol: Float = 0.05f, allowed: BooleanArray? = null,
+    ): BooleanArray {
         val out = BooleanArray(smoothed.size)
         val seed = sy * w + sx
         if (seed !in smoothed.indices) return out
@@ -87,6 +90,7 @@ object RoomPainter {
             val x = p % w; val y = p / w
             fun visit(q: Int) {
                 if (out[q]) return
+                if (allowed != null && !allowed[q]) return
                 val qc = smoothed[q]
                 val d = max(
                     max(kotlin.math.abs(((qc shr 16) and 0xFF) - ((pc shr 16) and 0xFF)), kotlin.math.abs(((qc shr 8) and 0xFF) - ((pc shr 8) and 0xFF))),
@@ -105,6 +109,126 @@ object RoomPainter {
             if (y < h - 1) visit(p + w)
         }
         return out
+    }
+
+    /** For every pixel, how many mask pixels lie in the (2r+1)² square around it. */
+    private fun boxCount(mask: BooleanArray, w: Int, h: Int, r: Int): IntArray {
+        val tmp = IntArray(mask.size)
+        for (y in 0 until h) {
+            val row = y * w
+            var sum = 0
+            for (x in -r..r) if (x in 0 until w && mask[row + x]) sum++
+            for (x in 0 until w) {
+                tmp[row + x] = sum
+                val add = x + r + 1
+                val rem = x - r
+                if (add < w && mask[row + add]) sum++
+                if (rem >= 0 && mask[row + rem]) sum--
+            }
+        }
+        val out = IntArray(mask.size)
+        for (x in 0 until w) {
+            var sum = 0
+            for (y in -r..r) if (y in 0 until h) sum += tmp[y * w + x]
+            for (y in 0 until h) {
+                out[y * w + x] = sum
+                val add = y + r + 1
+                val rem = y - r
+                if (add < h) sum += tmp[add * w + x]
+                if (rem >= 0) sum -= tmp[rem * w + x]
+            }
+        }
+        return out
+    }
+
+    /** Grows a mask by [r] pixels. */
+    fun dilate(mask: BooleanArray, w: Int, h: Int, r: Int): BooleanArray {
+        val c = boxCount(mask, w, h, r)
+        return BooleanArray(mask.size) { c[it] > 0 }
+    }
+
+    /** Shrinks a mask by [r] pixels (the photo's border counts as inside). */
+    fun erode(mask: BooleanArray, w: Int, h: Int, r: Int): BooleanArray {
+        val c = boxCount(mask, w, h, r)
+        return BooleanArray(mask.size) { i ->
+            val x = i % w; val y = i / w
+            val cols = (minOf(x + r, w - 1) - maxOf(x - r, 0) + 1)
+            val rows = (minOf(y + r, h - 1) - maxOf(y - r, 0) + 1)
+            c[i] == cols * rows
+        }
+    }
+
+    /** Sum of [values] over the (2r+1)² square around each pixel. */
+    private fun boxSum(values: IntArray, w: Int, h: Int, r: Int): IntArray {
+        val tmp = IntArray(values.size)
+        for (y in 0 until h) {
+            val row = y * w
+            var sum = 0
+            for (x in -r..r) if (x in 0 until w) sum += values[row + x]
+            for (x in 0 until w) {
+                tmp[row + x] = sum
+                val add = x + r + 1; val rem = x - r
+                if (add < w) sum += values[row + add]
+                if (rem >= 0) sum -= values[row + rem]
+            }
+        }
+        val out = IntArray(values.size)
+        for (x in 0 until w) {
+            var sum = 0
+            for (y in -r..r) if (y in 0 until h) sum += tmp[y * w + x]
+            for (y in 0 until h) {
+                out[y * w + x] = sum
+                val add = y + r + 1; val rem = y - r
+                if (add < h) sum += tmp[add * w + x]
+                if (rem >= 0) sum -= tmp[rem * w + x]
+            }
+        }
+        return out
+    }
+
+    /**
+     * Sharp edges for a coarse region: every pixel near its border goes to whichever side
+     * it resembles more, comparing it with the average colour of the sure-inside and the
+     * sure-outside pixels close to it. A white wall next to a slightly warmer white ceiling
+     * still gets a clean line.
+     */
+    fun sharpenEdges(region: BooleanArray, smoothed: IntArray, w: Int, h: Int, band: Int): BooleanArray {
+        val inner = erode(region, w, h, band)
+        val outside = dilate(region, w, h, band).let { d -> BooleanArray(d.size) { !d[it] } }
+        val win = band * 2
+        val chans = intArrayOf(16, 8, 0)
+        val inCnt = boxSum(IntArray(region.size) { if (inner[it]) 1 else 0 }, w, h, win)
+        val outCnt = boxSum(IntArray(region.size) { if (outside[it]) 1 else 0 }, w, h, win)
+        val inSum = chans.map { s -> boxSum(IntArray(region.size) { if (inner[it]) (smoothed[it] shr s) and 0xFF else 0 }, w, h, win) }
+        val outSum = chans.map { s -> boxSum(IntArray(region.size) { if (outside[it]) (smoothed[it] shr s) and 0xFF else 0 }, w, h, win) }
+        return BooleanArray(region.size) { i ->
+            when {
+                inner[i] -> true
+                outside[i] -> false
+                inCnt[i] == 0 -> false
+                outCnt[i] == 0 -> true
+                else -> {
+                    var dIn = 0f; var dOut = 0f
+                    for (k in 0..2) {
+                        val v = (smoothed[i] shr chans[k]) and 0xFF
+                        dIn += kotlin.math.abs(v - inSum[k][i].toFloat() / inCnt[i])
+                        dOut += kotlin.math.abs(v - outSum[k][i].toFloat() / outCnt[i])
+                    }
+                    dIn <= dOut
+                }
+            }
+        }
+    }
+
+    /** Rounds off a stair-step outline: keeps pixels where most of the (2r+1)² square is inside. */
+    fun smoothOutline(mask: BooleanArray, w: Int, h: Int, r: Int): BooleanArray {
+        val c = boxCount(mask, w, h, r)
+        return BooleanArray(mask.size) { i ->
+            val x = i % w; val y = i / w
+            val cols = (minOf(x + r, w - 1) - maxOf(x - r, 0) + 1)
+            val rows = (minOf(y + r, h - 1) - maxOf(y - r, 0) + 1)
+            c[i] * 2 > cols * rows
+        }
     }
 
     /** Soft 0..255 edges from a hard mask (box blur), so painted edges don't look cut out. */
