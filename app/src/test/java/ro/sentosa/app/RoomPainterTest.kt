@@ -134,3 +134,33 @@ class BusyTest {
         assertTrue("stripes are busy", busy[5 * w + 32])
     }
 }
+
+class CornerTest {
+    @Test
+    fun findsTheTwoCornersOfThreeWalls() {
+        // 300x120 room: left wall (x<100) brighter, back wall (100..199), right wall (>=200)
+        // darker, each with a gentle light fall-off that must not count as a corner
+        val w = 300; val h = 120
+        val px = IntArray(w * h) { i ->
+            val x = i % w
+            val base = when { x < 100 -> 215; x < 200 -> 195; else -> 175 }
+            val v = (base - x * 0.04f).toInt()
+            (0xFF shl 24) or (v shl 16) or (v shl 8) or v
+        }
+        val wall = BooleanArray(w * h) { true }
+        val lines = RoomPainter.findWallCorners(px, w, h, wall)
+        assertEquals(2, lines.size)
+        assertTrue("left corner near x=100, was ${lines[0].xMid}", kotlin.math.abs(lines[0].xMid - 100) < 8)
+        assertTrue("right corner near x=200, was ${lines[1].xMid}", kotlin.math.abs(lines[1].xMid - 200) < 8)
+
+        val back = RoomPainter.splitByLines(wall, w, h, lines, 150, 60)
+        assertTrue(back[60 * w + 150] && !back[60 * w + 50] && !back[60 * w + 250])
+    }
+
+    @Test
+    fun aSmoothLightFallOffIsNotACorner() {
+        val w = 300; val h = 120
+        val px = IntArray(w * h) { i -> val v = 230 - (i % w) / 4; (0xFF shl 24) or (v shl 16) or (v shl 8) or v }
+        assertTrue(RoomPainter.findWallCorners(px, w, h, BooleanArray(w * h) { true }).isEmpty())
+    }
+}

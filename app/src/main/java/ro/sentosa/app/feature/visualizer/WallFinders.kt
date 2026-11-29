@@ -42,6 +42,7 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
 
     private var scene: SceneSegmenter? = null
     private var labels: ByteArray? = null
+    private var corners: List<RoomPainter.Line>? = null
 
     /** Loads both models and labels the room once, ahead of the first tap. */
     suspend fun warmUp() = withContext(Dispatchers.Default) {
@@ -141,9 +142,15 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
                 if (px in 0 until w && py in 0 until h && classMask[py * w + px]) { sx = px; sy = py; break@loop }
             }
         }
-        val component = RoomPainter.connectedRegion(classMask, w, h, sx, sy)
-        val compSize = component.count { it }
-        if (compSize < w * h / 500) return null
+        var component = RoomPainter.connectedRegion(classMask, w, h, sx, sy)
+        if (component.count { it } < w * h / 500) return null
+
+        // the room model only knows "wall": cut it at the corners so each wall is its own
+        if (cls == SceneSegmenter.WALL) {
+            val lines = corners ?: RoomPainter.findWallCorners(smoothed, w, h, classMask).also { corners = it }
+            val part = RoomPainter.splitByLines(component, w, h, lines, sx, sy)
+            if (part.count { it } >= w * h / 500) component = part
+        }
 
         // the room model works at low resolution: soften its stair-step outline, then let
         // the photo's own colours decide every pixel near the border

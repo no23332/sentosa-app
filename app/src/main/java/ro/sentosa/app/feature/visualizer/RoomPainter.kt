@@ -225,6 +225,120 @@ object RoomPainter {
         }
     }
 
+    /** A near-vertical line: x = xMid + slope · (y − h/2); [score] = how corner-like it is. */
+    data class Line(val xMid: Float, val slope: Float, val score: Float, val strength: Float = 0f) {
+        fun xAt(y: Int, h: Int) = xMid + slope * (y - h / 2f)
+    }
+
+    /**
+     * Finds the corners where two walls meet. Walls facing different ways catch different
+     * light, so a corner is a straight, near-vertical line along which the brightness steps
+     * the same way from top to bottom. A picture or window edge doesn't qualify: it is short,
+     * or its steps go both ways.
+     */
+    fun findWallCorners(smoothed: IntArray, w: Int, h: Int, wall: BooleanArray): List<Line> {
+        val blur = smooth(smooth(smoothed, w, h), w, h)
+        val lum = IntArray(blur.size) { i ->
+            val c = blur[i]
+            (54 * ((c shr 16) and 0xFF) + 183 * ((c shr 8) and 0xFF) + 19 * (c and 0xFF)) shr 8
+        }
+        // plain wall only: patterns (a weaving, a frame) say nothing about corners
+        val busy = busyPixels(smoothed, w, h, r = 3, minStd = 9f)
+        val valid = BooleanArray(wall.size) { wall[it] && !busy[it] }
+        // per-row running sums, to average a strip of plain wall quickly
+        val sum = IntArray(h * (w + 1)); val cnt = IntArray(h * (w + 1))
+        for (y in 0 until h) {
+            val o = y * (w + 1)
+            for (x in 0 until w) {
+                val i = y * w + x
+                sum[o + x + 1] = sum[o + x] + if (valid[i]) lum[i] else 0
+                cnt[o + x + 1] = cnt[o + x] + if (valid[i]) 1 else 0
+            }
+        }
+        val gap = max(2, w / 400)        // skip right next to the line (the soft corner itself)
+        val band = max(10, w / 45)       // compare strips this wide on each side
+        val minFill = (band - gap) / 2
+        val minStep = 2f
+        val wallRows = (0 until h).count { y -> (0 until w).any { wall[y * w + it] } }
+        if (wallRows == 0) return emptyList()
+        val slopes = floatArrayOf(-0.1f, -0.07f, -0.045f, -0.02f, 0f, 0.02f, 0.045f, 0.07f, 0.1f)
+        val candidates = ArrayList<Line>()
+        fun mean(o: Int, a: Int, b: Int): Float? {
+            val c = cnt[o + b] - cnt[o + a]
+            return if (c < minFill) null else (sum[o + b] - sum[o + a]).toFloat() / c
+        }
+        var x0 = 2 * band
+        while (x0 < w - 2 * band) {
+            for (s in slopes) {
+                var n = 0; var pos = 0; var neg = 0; var sumG = 0f
+                for (y in 0 until h) {
+                    val x = (x0 + s * (y - h / 2f)).toInt()
+                    if (x - 2 * band < 0 || x + 2 * band >= w) continue
+                    if (!wall[y * w + x]) continue
+                    val o = y * (w + 1)
+                    // four strips: far-left, left | line | right, far-right
+                    val l = mean(o, x - band, x - gap) ?: continue
+                    val r = mean(o, x + gap, x + band) ?: continue
+                    val ll = mean(o, x - 2 * band, x - band)
+                    val rr = mean(o, x + band, x + 2 * band)
+                    n++
+                    // a corner is a jump; light falling off across a wall is a slope, so
+                    // subtract the slope seen on either side (where there is wall to see it)
+                    val slope = when {
+                        ll != null && rr != null -> 0.5f * ((rr - r) + (l - ll))
+                        ll != null -> l - ll
+                        rr != null -> rr - r
+                        else -> 0f
+                    }
+                    val g = (r - l) - slope
+                    sumG += g
+                    if (g > minStep) pos++ else if (g < -minStep) neg++
+                }
+                if (n >= wallRows * 0.35f) {
+                    val score = max(pos, neg).toFloat() / n
+                    if (score >= 0.6f) candidates += Line(x0.toFloat(), s, score, kotlin.math.abs(sumG / n))
+                }
+            }
+            x0 += 2
+        }
+        // a corner separates two real walls: enough wall on both sides
+        val wallTotal = wall.count { it }
+        fun wallLeftOf(line: Line): Int {
+            var n = 0
+            for (y in 0 until h) {
+                val xl = line.xAt(y, h).toInt().coerceIn(0, w)
+                val row = y * w
+                for (x in 0 until xl) if (wall[row + x]) n++
+            }
+            return n
+        }
+        // keep the strongest line in each neighbourhood
+        val chosen = ArrayList<Line>()
+        for (c in candidates.sortedByDescending { it.score }) {
+            if (chosen.any { kotlin.math.abs(it.xMid - c.xMid) < w * 0.08f }) continue
+            // agreement decides which corners exist; the exact spot is where the step is
+            // biggest (next to a corner, all lines agree, but the step peaks on it)
+            val best = candidates.filter { kotlin.math.abs(it.xMid - c.xMid) < w * 0.08f && it.score >= c.score - 0.1f }
+                .maxByOrNull { it.strength } ?: c
+            val left = wallLeftOf(best)
+            if (minOf(left, wallTotal - left) < wallTotal * 0.12f) continue
+            chosen += best
+            // a photo of a room shows at most three walls, so at most two corners
+            if (chosen.size == 2) break
+        }
+        return chosen.sortedBy { it.xMid }
+    }
+
+    /** Cuts [region] at the [lines] and keeps the part on the tapped pixel's side of each. */
+    fun splitByLines(region: BooleanArray, w: Int, h: Int, lines: List<Line>, sx: Int, sy: Int): BooleanArray {
+        if (lines.isEmpty()) return region
+        val tapSide = lines.map { sx < it.xAt(sy, h) }
+        val out = BooleanArray(region.size) { i ->
+            region[i] && lines.indices.all { k -> ((i % w) < lines[k].xAt(i / w, h)) == tapSide[k] }
+        }
+        return if (out[sy * w + sx]) connectedRegion(out, w, h, sx, sy) else out
+    }
+
     /** Pixels whose surroundings vary in brightness (texture, patterns, object edges). */
     fun busyPixels(smoothed: IntArray, w: Int, h: Int, r: Int, minStd: Float): BooleanArray {
         val lum = IntArray(smoothed.size) { i ->
