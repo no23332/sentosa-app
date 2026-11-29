@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentosa App: Mockups v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#F40009; --ink:rgba(0,0,0,.85); --dark:#272727; --grey:#4a4a4a;
+    --soft:#FAFAFA; --line:#CCCCCC; --muted:#767676;
+    --serif:"Playfair Display",Georgia,serif; --sans:Lato,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#ececec}
+  .page-head{background:var(--dark);color:#fff;padding:48px 6vw 40px;position:relative;overflow:hidden}
+  .page-head h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;max-width:760px}
+  .page-head p{font-weight:300;margin-top:14px;max-width:720px;line-height:1.6;color:rgba(255,255,255,.8)}
+  .page-head .tag{color:var(--red);font-weight:700;letter-spacing:.15em;font-size:12px;text-transform:uppercase;margin-bottom:12px}
+  .spec{display:flex;flex-wrap:wrap;gap:28px;padding:28px 6vw;background:#fff;border-bottom:1px solid #ddd}
+  .spec h4{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .sw{display:flex;gap:10px}
+  .sw div{width:64px;font-size:11px;color:var(--muted)}
+  .sw span{display:block;height:44px;margin-bottom:6px;border:1px solid #ddd}
+  .typo .s{font-family:var(--serif);font-size:30px}
+  .typo .l{font-weight:300;font-size:15px;margin-top:4px}
+  .hint{background:var(--red);color:#fff;padding:12px 6vw;font-size:14px}
+  .hint b{font-weight:700}
+
+  .grid{display:flex;flex-wrap:wrap;gap:48px 40px;padding:48px 6vw 72px;justify-content:center}
+  .shot{width:360px}
+  .shot .cap{margin-top:18px}
+  .shot .cap h3{font-family:var(--serif);font-weight:400;font-size:22px}
+  .shot .cap .n{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em}
+  .shot .cap p{font-size:14px;line-height:1.55;color:#444;margin-top:6px;font-weight:300}
+  .shot .cap ul{font-size:13.5px;line-height:1.55;color:#444;margin:8px 0 0 18px;font-weight:300}
+
+  /* Phone frame */
+  .phone{width:360px;height:740px;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+  .statusbar{position:absolute;top:0;left:0;right:0;height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:700;z-index:30;color:#fff;pointer-events:none}
+  .statusbar.dark{color:#222}
+  .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:78px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .fx{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+
+  /* Bottom nav */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--dark);display:flex;z-index:25}
+  .nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(255,255,255,.55);font-size:10.5px;text-decoration:none;letter-spacing:.04em;position:relative;cursor:pointer}
+  .nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .nav a.on{color:#fff}
+  .nav a.on::before{content:"";position:absolute;top:0;width:28px;height:3px;background:var(--red);border-radius:0 0 3px 3px}
+  .badge{position:absolute;top:10px;right:calc(50% - 20px);background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+  /* Top bar (like the site: flag + B2B pill) */
+  .topbar{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;z-index:20}
+  .logo{font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:17px;color:#fff}
+  .logo.dark{color:var(--dark)}
+  .pills{display:flex;gap:6px}
+  .pill{border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:6px 8px;text-transform:uppercase;white-space:nowrap}
+  .pill.dk{border-color:var(--dark);background:#fff;color:var(--dark)}
+
+  /* Hero (the site's marbled red/grey paint) */
+  .hero{height:520px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:0 24px;
+        background:url("https://sentosaeurope.com/assets/img/hero1.png") center/cover, var(--marble) center/cover, #4a4a4a}
+  :root{--marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='560'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.016' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.957 0 0 0 0 0 0 0 0 0 0.035 9 0 0 0 -4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%234a4a4a'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+  .hero.small{height:230px;justify-content:flex-end;padding-bottom:26px;background:url("https://sentosaeurope.com/assets/img/hero2.png") center/cover, var(--marble) center/cover, #4a4a4a}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.22;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .hero.small h1{font-size:30px}
+  .hero .sub{font-weight:300;margin-top:8px;font-size:14px;opacity:.9}
+  .cta{display:inline-block;margin-top:26px;background:var(--dark);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:14px 22px;border:0;cursor:pointer;font-family:var(--sans)}
+  .cta.red{background:var(--red)}
+  .cta.ghost{background:transparent;border:1px solid #fff}
+  .cta.full{display:block;width:100%;text-align:center}
+  .scrollcue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;opacity:.8}
+  .dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5)} .dots i:first-child{background:#fff}
+
+  /* Generic sections */
+  .sec{padding:34px 22px;position:relative}
+  .sec h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.18}
+  .sec .red-sub{color:var(--red);font-weight:300;font-size:16px;margin-top:6px}
+  .sec p{font-weight:300;line-height:1.6;font-size:14.5px;margin-top:12px}
+  .sec p b{color:var(--red);font-weight:700}
+  .link-arrow{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--dark);border-bottom:2px solid var(--red);padding-bottom:2px;text-decoration:none}
+  .img{width:100%;display:block;margin-top:16px}
+  .video{margin:0 -22px;height:190px;background:#222 url("https://img.youtube.com/vi/iFlP3z5lnok/hqdefault.jpg") center/cover;position:relative;display:flex;align-items:center;justify-content:center}
+  .video .play{width:58px;height:58px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+  .video .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .video .t{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-family:var(--serif);font-size:18px}
+
+  /* Drip divider */
+  .drip{display:block;width:100%;height:46px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;border-top:1px solid #eee}
+  .stat{padding:18px 6px 16px;border-bottom:1px solid #eee;position:relative}
+  .stat:nth-child(odd){border-right:1px solid #eee}
+  .stat .num{font-family:var(--serif);font-size:34px;color:var(--dark);position:relative;z-index:1}
+  .stat .lab{font-size:12px;color:var(--muted);font-weight:300;position:relative;z-index:1}
+  .stat .blob{position:absolute;left:-4px;top:6px;width:70px;height:60px;z-index:0;opacity:0;transform:scale(.2);transition:all .5s cubic-bezier(.2,1.6,.4,1)}
+  .stat.seen .blob{opacity:.16;transform:scale(1)}
+
+  .awards{display:flex;gap:12px;overflow-x:auto;margin:16px -22px 0;padding:0 22px 6px;scrollbar-width:none}
+  .award{min-width:220px;background:#fff;border-top:3px solid var(--red);padding:18px 18px 20px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .award .place{font-family:var(--serif);font-size:24px;color:var(--dark);line-height:1.15}
+  .award .yr{font-size:10.5px;letter-spacing:.2em;color:var(--red);margin-top:6px;font-weight:700;text-transform:uppercase}
+  .award p{font-family:var(--serif);font-style:italic;font-weight:400!important;font-size:14.5px!important;color:#3a3a3a;
+           line-height:1.55!important;margin-top:12px!important;padding-top:12px;border-top:1px solid #e6e6e6}
+
+  /* Room visualiser */
+  .vhead{padding:62px 20px 6px}
+  .vhead h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+  .vhead p{font-weight:300;font-size:13.5px;margin-top:6px;color:#555;line-height:1.5}
+  .room{display:block;width:100%;touch-action:manipulation}
+  .room .wall{cursor:pointer}
+  .room .wall .paint{transition:fill .35s}
+  .room .sel{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 5;animation:ants 1s linear infinite;pointer-events:none}
+  @keyframes ants{to{stroke-dashoffset:-22}}
+  .roomwrap{position:relative;overflow:hidden;background:#222}
+  .hint-tap{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:6px 10px;white-space:nowrap;letter-spacing:.04em}
+  .tools{position:absolute;right:10px;top:50px;display:flex;flex-direction:column;gap:8px}
+  .tools span{width:38px;height:38px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .tools span.on{background:var(--red);color:#fff}
+  .sheet{background:#fff;padding:12px 16px 10px;border-top:1px solid #eee}
+  .tabs2{display:flex;border-bottom:1px solid #eee;margin-bottom:10px}
+  .tabs2 span{flex:1;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 0;cursor:pointer;color:var(--muted);font-weight:700}
+  .tabs2 span.on{color:var(--dark);box-shadow:inset 0 -3px 0 var(--red)}
+  .swrow{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+  .swrow span{flex:0 0 40px;height:40px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #ccc;border:2px solid #fff;transition:transform .2s}
+  .swrow.wp span{border-radius:4px}
+  .swrow span.on{box-shadow:0 0 0 2px var(--dark);transform:scale(1.08)}
+  .selinfo{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px}
+  .selinfo b{font-family:var(--serif);font-weight:400;font-size:16px}
+  .selinfo a{color:var(--red);font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+  .walls-legend{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .walls-legend span{font-size:10.5px;border:1px solid #ddd;padding:4px 7px;display:flex;align-items:center;gap:5px}
+  .walls-legend i{width:10px;height:10px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+  .upbtns{padding:0 20px;display:grid;gap:10px;margin-top:14px}
+  .upbtns .cta{margin-top:0}
+  .scanline{position:absolute;left:0;right:0;height:3px;background:var(--red);box-shadow:0 0 18px 6px rgba(244,0,9,.55);animation:scan 2.4s ease-in-out infinite}
+  @keyframes scan{0%{top:0}50%{top:calc(100% - 3px)}100%{top:0}}
+  .detect polygon{fill:rgba(244,0,9,.14);stroke:#F40009;stroke-width:1.5;opacity:0;animation:pop 2.4s infinite}
+  .detect polygon:nth-child(2){animation-delay:.4s}.detect polygon:nth-child(3){animation-delay:.8s}
+  @keyframes pop{0%,15%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+  .steps{padding:14px 20px 0;font-size:12.5px;line-height:1.5}
+  .steps div{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+  .steps b{flex:0 0 22px;height:22px;background:var(--dark);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .promo{margin:0 22px 30px;background:var(--dark);color:#fff;padding:18px;position:relative;overflow:hidden}
+  .promo h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
+  .promo p{font-size:12.5px;font-weight:300;opacity:.8;margin-top:6px!important}
+  .promo .cta{margin-top:12px;padding:10px 14px;font-size:11px}
+  .award img{width:100%;height:110px;object-fit:cover;margin-bottom:10px;background:#ddd}
+
+  /* Shop */
+  .shophead{padding:64px 18px 14px;background:#fff;position:sticky;top:0;z-index:5}
+  .shophead h2{font-family:var(--serif);font-weight:400;font-size:28px}
+  .search{margin-top:12px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 12px;font-size:13px;color:var(--muted);background:var(--soft)}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:0 18px;scrollbar-width:none}
+  .chip{white-space:nowrap;border:1px solid var(--dark);padding:7px 12px;font-size:12px;cursor:pointer}
+  .chip.on{background:var(--dark);color:#fff}
+  .demo-banner{margin:4px 18px 10px;font-size:11px;background:#fff3f3;color:#a00;padding:8px 10px;border-left:3px solid var(--red)}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px 20px}
+  .card{border:1px solid #eee;background:#fff;position:relative;cursor:pointer}
+  .card .ph{height:130px;background:var(--soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .card .info{padding:10px}
+  .card .nm{font-size:12.5px;line-height:1.35;min-height:34px}
+  .card .pr{font-family:var(--serif);font-size:18px;margin-top:6px}
+  .card .add{position:absolute;right:8px;bottom:10px;width:32px;height:32px;background:var(--red);color:#fff;border:0;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .card .tag{position:absolute;top:8px;left:8px;background:var(--dark);color:#fff;font-size:9px;letter-spacing:.1em;padding:3px 6px;text-transform:uppercase;z-index:2}
+
+  /* Product detail */
+  .pdimg{height:330px;background:var(--soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .back{position:absolute;top:36px;left:14px;width:36px;height:36px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .pd{padding:22px}
+  .pd .cat{font-size:11px;letter-spacing:.15em;color:var(--red);text-transform:uppercase;font-weight:700}
+  .pd h2{font-family:var(--serif);font-weight:400;font-size:26px;margin-top:6px;line-height:1.2}
+  .pd .price{font-family:var(--serif);font-size:28px;margin-top:10px}
+  .pd .price small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:300}
+  .lbl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+  .colors{display:flex;gap:10px;flex-wrap:wrap}
+  .colors span{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;transition:transform .2s}
+  .colors span.on{box-shadow:0 0 0 2px var(--dark);transform:scale(1.1)}
+  .sizes{display:flex;gap:8px}
+  .sizes span{border:1px solid var(--line);padding:8px 12px;font-size:13px;cursor:pointer}
+  .sizes span.on{border-color:var(--dark);background:var(--dark);color:#fff}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);width:max-content}
+  .qty b{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:18px;cursor:pointer}
+  .qty i{font-style:normal;width:36px;text-align:center}
+  .buybar{position:absolute;left:0;right:0;bottom:70px;background:#fff;padding:12px 18px;border-top:1px solid #eee;display:flex;gap:10px;align-items:center;z-index:6}
+  .buybar .t{font-family:var(--serif);font-size:22px;flex:1}
+
+  /* Cart */
+  .cline{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;align-items:center}
+  .cline .th{width:64px;height:64px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+  .cline .d{flex:1;font-size:13px;line-height:1.35}
+  .cline .d small{color:var(--muted)}
+  .cline .p{font-family:var(--serif);font-size:16px}
+  .totals{margin-top:16px;font-size:14px}
+  .totals div{display:flex;justify-content:space-between;padding:5px 0;font-weight:300}
+  .totals .g{font-family:var(--serif);font-size:22px;font-weight:400;border-top:1px solid #ddd;margin-top:6px;padding-top:12px}
+
+  /* Form */
+  .field{margin-top:12px}
+  .field label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--soft);padding:11px 12px;font-family:var(--sans);font-size:14px}
+  .field textarea{height:80px;resize:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .map{height:150px;margin:14px -22px 0;background:#e5e3df url("https://sentosaeurope.com/assets/img/hq-1.png") center/cover;position:relative}
+  .socials{display:flex;gap:10px;margin-top:16px}
+  .socials span{width:40px;height:40px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+
+  /* Success */
+  .success{position:absolute;inset:0;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+  .success h2{font-family:var(--serif);font-weight:400;font-size:34px;margin-top:20px}
+  .success p{font-weight:300;margin-top:10px;line-height:1.6}
+
+  /* Splash anim */
+  .splash{position:absolute;transform:translate(-50%,-50%) scale(.1) rotate(0);animation:spl .9s cubic-bezier(.15,1.4,.3,1) forwards}
+  @keyframes spl{0%{transform:translate(-50%,-50%) scale(.1) rotate(var(--r));opacity:1}
+                 55%{transform:translate(-50%,-50%) scale(1) rotate(var(--r));opacity:.95}
+                 100%{transform:translate(-50%,-50%) scale(1.05) rotate(var(--r));opacity:0}}
+  .ideas{background:#fff;padding:48px 6vw;}
+  .ideas h2{font-family:var(--serif);font-weight:400;font-size:32px}
+  .ideas .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px}
+  .idea{border-left:3px solid var(--red);padding:4px 0 4px 14px}
+  .idea b{font-family:var(--serif);font-size:18px;font-weight:400;display:block;margin-bottom:4px}
+  .idea span{font-size:14px;font-weight:300;line-height:1.5;color:#444}
+  .q{background:var(--dark);color:#fff;padding:40px 6vw}
+  .q h2{font-family:var(--serif);font-weight:400;font-size:28px}
+  .q ol{margin:14px 0 0 20px;line-height:1.8;font-weight:300}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="tag">Sentosa · Android app · Mockups v2</div>
+  <h1>The Sentosa site as an app, with paint splashes</h1>
+  <p><b style="color:#fff">v2:</b> smaller tap splashes, restyled awards text, and the new "Probează culoarea" room painter (screens 08–09).<br>Nine screens that follow sentosaeurope.com closely: the red-and-grey marbled paint hero, Playfair Display headings, light Lato text, square dark buttons and the red accent (#F40009). Every section of the site is here (Welcome, Video, About, Contact, Visit us, Awards, B2B portal, RO/EN), plus a demo shop with made-up products.</p>
+</header>
+
+<div class="spec">
+  <div>
+    <h4>Colours (taken from the live site)</h4>
+    <div class="sw">
+      <div><span style="background:#F40009"></span>Red<br>#F40009</div>
+      <div><span style="background:#272727"></span>Dark<br>#272727</div>
+      <div><span style="background:#4a4a4a"></span>Grey<br>#4A4A4A</div>
+      <div><span style="background:#FAFAFA"></span>Soft<br>#FAFAFA</div>
+      <div><span style="background:#fff"></span>White<br>#FFFFFF</div>
+    </div>
+  </div>
+  <div class="typo">
+    <h4>Fonts (the site's own)</h4>
+    <div class="s">Playfair Display</div>
+    <div class="l">Lato Light for body text and labels</div>
+  </div>
+</div>
+<div class="hint"><b>These screens are live:</b> tap anywhere on a phone to throw a paint splash, press <b>+</b> on a product, pick a colour on the product page, and scroll the "Despre noi" screen to see the counters splash in.</div>
+
+<main class="grid">
+
+  <!-- 1 HOME -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="topbar"><div class="logo">SENTOSA</div><div class="pills"><span class="pill">RO | EN</span><span class="pill">B2B →</span></div></div>
+      <div class="scroll">
+        <div class="hero">
+          <h1>Bun venit la Sentosa, legătura ta cu piața de bricolaj din România.</h1>
+          <button class="cta ghost">Descoperă produsele</button>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scrollcue">↓ DERULEAZĂ</div>
+        </div>
+        <div class="sec">
+          <div class="video"><div class="play"></div><div class="t">Welcome to Sentosa!</div></div>
+        </div>
+        <svg class="drip" viewBox="0 0 360 46" preserveAspectRatio="none"><path fill="#F40009" d="M0 0h360v10c-14 0-16 22-26 22s-8-18-20-18-10 30-22 30-10-28-24-28-12 12-26 12-10-20-22-20-14 26-26 26-8-22-22-22-14 10-28 10-10-24-24-24-10 34-24 34-10-26-22-26-12 14-26 14S40 6 26 6 12 22 0 22z"/></svg>
+        <div class="sec" style="padding-top:12px">
+          <h2>Sentosa este distribuitorul nr. 1 de produse de bricolaj din România</h2>
+          <div class="red-sub">– Din anul 2000.</div>
+        </div>
+        <div class="promo">
+          <svg style="position:absolute;right:-30px;top:-30px;opacity:.9" width="130" height="130" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg>
+          <h3 style="position:relative">Probează culoarea<br>pe peretele tău</h3>
+          <p style="position:relative">Fă o poză camerei și vopsește pereții cu un deget.</p>
+          <button class="cta red" style="position:relative">Încearcă acum →</button>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">01 · ACASĂ</div><h3>Home: Welcome and Video</h3>
+      <p>Opens on the site's marbled paint hero with the same headline. Below it is the company video (it plays inside the app), then a red paint drip leads into the next section.</p>
+      <ul><li>RO | EN switch and a "B2B →" pill at the top, as on the site</li><li>Five bottom tabs replace the site's scroll menu</li></ul></div>
+  </section>
+
+  <!-- 2 ABOUT -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar dark"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll" id="aboutScroll">
+        <div class="sec" style="padding-top:62px">
+          <h2>Acoperire națională de 99%</h2>
+          <img class="img" src="https://sentosaeurope.com/assets/img/romania-map.png" alt="Harta acoperire" onerror="this.style.display='none'">
+          <div class="stats">
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="39">0</div><div class="lab">depozite proprii</div></div>
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="139">0</div><div class="lab">autoturisme vânzări</div></div>
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="11">0</div><div class="lab">camioane</div></div>
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="200">0</div><div class="lab">angajați</div></div>
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="4500">0</div><div class="lab">clienți B2B</div></div>
+            <div class="stat"><svg class="blob" viewBox="0 0 70 60"><use href="#blob1" fill="#F40009"/></svg><div class="num" data-to="40">0</div><div class="lab">parteneri europeni</div></div>
+          </div>
+          <a class="link-arrow">Ești deja partener? Comandă în portalul Sentosa B2B →</a>
+        </div>
+        <div class="sec" style="background:var(--soft)">
+          <h2>40 de parteneri europeni</h2>
+          <p>Din 2013, peste 40 de parteneri europeni au ales Sentosa. Astăzi, portofoliul nostru cuprinde aproximativ <b>2.000</b> de articole distribuite.</p>
+          <img class="img" src="https://sentosaeurope.com/assets/img/europe-map.png" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="sec">
+          <div class="red-sub" style="margin:0 0 6px;font-size:13px">Dar am putea distribui cu ușurință și mai multe…</div>
+          <h2>25.000 m² de spațiu de depozitare</h2>
+          <div class="red-sub">– Așa este, 2,5 hectare.</div>
+          <img class="img" src="https://sentosaeurope.com/assets/img/warehouse-1.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="sec" style="background:var(--soft)">
+          <h2>Premii</h2>
+          <div class="awards">
+            <div class="award"><img src="https://sentosaeurope.com/assets/img/award-1.png" alt="" onerror="this.style.display='none'"><div class="place">Locul 2</div><div class="yr">2014 · CCIR</div><p>Locul 2 între IMM-urile din domeniu, acordat de Camera de Comerț și Industrie a României.</p></div>
+            <div class="award"><img src="https://sentosaeurope.com/assets/img/award-2.png" alt="" onerror="this.style.display='none'"><div class="place">Campion în Business</div><div class="yr">2013 · SĂLAJ</div><p>Campion în business în județul Sălaj, pe baza rezultatelor financiare.</p></div>
+            <div class="award"><img src="https://sentosaeurope.com/assets/img/award-3.png" alt="" onerror="this.style.display='none'"><div class="place">Locul 1</div><div class="yr">2016 · CCI SĂLAJ</div><p>Locul 1 în topul IMM-urilor din Sălaj.</p></div>
+          </div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">02 · DESPRE NOI</div><h3>About, Partners, Warehouse, Awards</h3>
+      <p>Everything from the site's About part, on one scrolling screen. <b>Scroll it:</b> each number counts up and a red splash lands behind it as it comes into view.</p>
+      <ul><li>The site's own maps and warehouse photos</li><li>The three awards in a swipeable row</li></ul></div>
+  </section>
+
+  <!-- 3 SHOP -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar dark"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll">
+        <div class="shophead">
+          <h2>Magazin</h2>
+          <div class="search">⌕ &nbsp;Caută vopsea, pensule, scule…</div>
+          <div class="chips" id="chips">
+            <span class="chip on">Toate</span><span class="chip">Vopsele</span><span class="chip">Pigmenți</span><span class="chip">Pensule & Role</span><span class="chip">Adezivi & Siliconi</span><span class="chip">Scule</span><span class="chip">Protecție</span>
+          </div>
+        </div>
+        <div class="demo-banner">Magazin demonstrativ: produsele și prețurile sunt fictive.</div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">03 · MAGAZIN</div><h3>Demo shop</h3>
+      <p>Made-up products a DIY distributor like Sentosa carries: paints, pigments, brushes and rollers, adhesives and silicones, tools, protective gear. <b>Press +</b> and the product splashes in its own paint colour while the cart badge bounces.</p>
+      <ul><li>Search plus category chips</li><li>A clear banner says products and prices are fictional</li></ul></div>
+  </section>
+
+  <!-- 4 PRODUCT -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar dark"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll" style="padding-bottom:150px">
+        <div class="pdimg" id="pdimg"><div class="back">←</div><div id="bigcan"></div></div>
+        <div class="pd">
+          <div class="cat">Vopsele · Interior</div>
+          <h2>Vopsea lavabilă interior Premium Mat</h2>
+          <div class="price">89,90 lei <small>/ 2,5 L</small></div>
+          <div class="lbl">Culoare: <span id="cname" style="color:var(--dark);letter-spacing:0;text-transform:none">Roșu Sentosa</span></div>
+          <div class="colors" id="colors"></div>
+          <div class="lbl">Cantitate</div>
+          <div class="sizes"><span>1 L</span><span class="on">2,5 L</span><span>5 L</span><span>15 L</span></div>
+          <div class="lbl">Bucăți</div>
+          <div class="qty"><b>−</b><i>1</i><b>+</b></div>
+          <p style="font-weight:300;font-size:14px;line-height:1.6;margin-top:18px">Vopsea lavabilă pentru pereți interiori, acoperire foarte bună, lavabilitate ridicată. Randament ~12 m²/L/strat. <em>(Descriere demonstrativă.)</em></p>
+          <button class="cta full" style="margin-top:14px">📷 &nbsp;Vezi pe peretele tău</button>
+        </div>
+      </div>
+      <div class="buybar"><div class="t">89,90 lei</div><button class="cta red" id="addbig">Adaugă în coș</button></div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">04 · PRODUS</div><h3>Product page and colour picker</h3>
+      <p><b>Tap a colour</b> and a splash of it hits the tin, which repaints to match. Below that: size, quantity, a short description, and a buy bar fixed above the tabs.</p></div>
+  </section>
+
+  <!-- 5 CART -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar dark"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll">
+        <div class="sec" style="padding-top:62px">
+          <h2>Coșul tău</h2>
+          <div id="cartlines" style="margin-top:10px"></div>
+          <div class="totals">
+            <div><span>Subtotal</span><span>154,80 lei</span></div>
+            <div><span>Livrare</span><span>19,99 lei</span></div>
+            <div class="g"><span>Total</span><span>174,79 lei</span></div>
+          </div>
+          <div class="lbl" style="margin-top:22px">Date livrare</div>
+          <div class="row2"><div class="field" style="margin:0"><input placeholder="Nume"></div><div class="field" style="margin:0"><input placeholder="Telefon"></div></div>
+          <div class="field"><input placeholder="Adresă livrare"></div>
+          <div class="lbl">Plată</div>
+          <div class="sizes"><span class="on">Ramburs</span><span>Card (demo)</span></div>
+          <button class="cta red full" style="margin-top:20px" id="orderbtn">Plasează comanda</button>
+          <p style="font-size:11.5px;color:var(--muted);text-align:center">Comandă demonstrativă. Nu se trimite nimic și nu se percepe nicio plată.</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">05 · COȘ</div><h3>Cart and demo checkout</h3>
+      <p>Swipe an item away to remove it. The checkout is a simple form with no real payment. <b>Press "Plasează comanda"</b> to see the confirmation screen.</p></div>
+  </section>
+
+  <!-- 6 ORDER SUCCESS -->
+  <section class="shot">
+    <div class="phone"><div class="screen">
+      <div class="success">
+        <svg width="150" height="150" viewBox="0 0 70 60"><use href="#blob1" fill="#fff" x="-3.5" y="-1"/><path d="M22 31l9 9 17-19" stroke="#F40009" stroke-width="5" fill="none" stroke-linecap="square"/></svg>
+        <h2>Mulțumim!</h2>
+        <p>Comanda demo <b>#SE-20481</b> a fost înregistrată.<br>Te contactăm în curând.</p>
+        <button class="cta" style="margin-top:28px">Înapoi la magazin</button>
+      </div>
+    </div></div>
+    <div class="cap"><div class="n">06 · CONFIRMARE</div><h3>Order confirmation</h3>
+      <p>A large splash floods the screen red, then settles into this thank-you page.</p></div>
+  </section>
+
+  <!-- 7 CONTACT -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll">
+        <div class="hero small">
+          <h1>Ia legătura cu noi</h1>
+          <div class="sub">– Suntem prietenoși și deschiși la orice fel de discuție.</div>
+        </div>
+        <div class="sec">
+          <h2 style="font-size:24px">Lasă-ne un mesaj</h2>
+          <div class="row2"><div class="field"><label>Prenume</label><input></div><div class="field"><label>Nume</label><input></div></div>
+          <div class="field"><label>Adresă de email</label><input></div>
+          <div class="field"><label>Subiect</label><input></div>
+          <div class="field"><label>Mesaj</label><textarea></textarea></div>
+          <button class="cta full" style="margin-top:16px">Trimite</button>
+        </div>
+        <div class="sec" style="background:var(--soft)">
+          <h2 style="font-size:24px">Vizitează-ne</h2>
+          <p>Str. Fabricii de Zahăr nr. 109,<br>Cluj-Napoca, România</p>
+          <div class="map"></div>
+          <button class="cta red full" style="margin-top:14px">Deschide în Google Maps</button>
+          <div class="socials"><span>f</span><span>◎</span></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">07 · CONTACT</div><h3>Get in touch and Visit us</h3>
+      <p>The site's contact form with the same fields, plus the address, a button that opens Google Maps, and the Facebook and Instagram links.</p></div>
+  </section>
+
+  <!-- 8 VISUALISER: UPLOAD + DETECT -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar dark"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll">
+        <div class="vhead">
+          <div class="cat" style="font-size:11px;letter-spacing:.15em;color:var(--red);font-weight:700">PROBEAZĂ CULOAREA</div>
+          <h2>Cum ar arăta camera ta?</h2>
+          <p>Încarcă o poză. Aplicația recunoaște pereții, apoi îi vopsești cu un deget.</p>
+        </div>
+        <div class="roomwrap" style="margin:14px 20px 0">
+          <div id="roomScan"></div>
+          <svg class="detect" viewBox="0 0 336 300" style="position:absolute;inset:0;width:100%;height:100%">
+            <polygon points="70,30 266,30 266,195 70,195"/>
+            <polygon points="0,0 70,30 70,195 0,248"/>
+            <polygon points="336,0 266,30 266,195 336,248"/>
+          </svg>
+          <div class="scanline"></div>
+          <div class="hint-tap">Se detectează pereții…  3 găsiți</div>
+        </div>
+        <div class="upbtns">
+          <button class="cta red full">📷 &nbsp;Fă o poză</button>
+          <button class="cta full">🖼 &nbsp;Alege din galerie</button>
+          <button class="cta full" style="background:#fff;color:var(--dark);border:1px solid var(--dark)">Folosește o cameră exemplu</button>
+        </div>
+        <div class="steps">
+          <div><b>1</b><span>Fotografiezi camera, ziua, cu pereții cât mai vizibili.</span></div>
+          <div><b>2</b><span>Telefonul separă fiecare perete. Poza nu pleacă de pe telefon.</span></div>
+          <div><b>3</b><span>Atingi un perete și alegi o culoare sau un tapet.</span></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">08 · PROBEAZĂ CULOAREA (1/2)</div><h3>Room photo and wall detection</h3>
+      <p>The customer takes a photo or picks one from the gallery. An AI model on the phone finds every wall; a red scan line and outlines show it working.</p>
+      <ul><li>Opens from the Home banner and from "Vezi pe peretele tău" on any paint</li><li>Works offline and the photo stays on the phone</li></ul></div>
+  </section>
+
+  <!-- 9 VISUALISER: EDITOR -->
+  <section class="shot">
+    <div class="phone"><div class="screen splashable">
+      <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scroll" style="padding-bottom:70px">
+        <div class="roomwrap" style="padding-top:28px">
+          <div id="roomEdit"></div>
+          <div class="hint-tap" style="top:40px">Atinge un perete ca să-l vopsești</div>
+          <div class="tools">
+            <span id="beforeBtn" title="Înainte / după">◐</span>
+            <span id="undoBtn" title="Anulează">↶</span>
+            <span title="Salvează / trimite">⇪</span>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="tabs2" id="vtabs"><span class="on" data-t="c">Culori</span><span data-t="w">Tapet</span></div>
+          <div class="swrow" id="vsw"></div>
+          <div class="selinfo"><div><small style="color:var(--muted)" id="selwall">Perete selectat: Fundal</small><br><b id="selname">Roșu Sentosa</b></div><a>Adaugă în coș →</a></div>
+          <div class="walls-legend" id="legend"></div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Acasă</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Despre</a>
+        <a class="on"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Magazin</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3z"/></svg>Contact</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Coș<span class="badge cartcount">2</span></a>
+      </nav>
+      <div class="fx"></div>
+    </div></div>
+    <div class="cap"><div class="n">09 · PROBEAZĂ CULOAREA (2/2)</div><h3>Paint each wall separately</h3>
+      <p><b>Try it:</b> pick a colour or a wallpaper, then tap a wall. Only that wall changes and the others keep their own colour. Shadows and light from the window stay, so it looks real.</p>
+      <ul><li><b>◐</b> before / after (hold to see the original)</li><li><b>↶</b> undo · <b>⇪</b> save or send on WhatsApp</li><li>"Adaugă în coș" adds the chosen paint to the cart</li></ul></div>
+  </section>
+
+</main>
+
+<section class="ideas">
+  <h2>Where the paint splashes go</h2>
+  <div class="list">
+    <div class="idea"><b>Tap splash</b><span>Every button and card throws a small splash where your finger lands, a little like Android's ripple effect but in paint.</span></div>
+    <div class="idea"><b>Add to cart</b><span>The splash takes the product's own colour and the cart badge bounces.</span></div>
+    <div class="idea"><b>Scroll reveal</b><span>On "Despre noi", red splashes land behind the numbers as they count up.</span></div>
+    <div class="idea"><b>Drip dividers</b><span>Red paint drips separate the sections, echoing the site's marbled paint.</span></div>
+    <div class="idea"><b>Colour picker</b><span>Picking a colour splashes the tin and repaints it.</span></div>
+    <div class="idea"><b>Pull to refresh</b><span>Pull the shop down and a paint drop stretches, then falls.</span></div>
+    <div class="idea"><b>Order placed</b><span>A full-screen red splash leads into the thank-you page.</span></div>
+    <div class="idea"><b>Opening screen</b><span>The SENTOSA logo appears while a splash spreads into the marbled hero.</span></div>
+  </div>
+</section>
+
+<section class="q">
+  <h2>Questions for you</h2>
+  <ol>
+    <li>Does the look feel like Sentosa? Should anything be closer to the site, or more playful?</li>
+    <li>Are the five tabs right: Acasă · Despre · Magazin · Contact · Coș?</li>
+    <li>Splashes: keep all eight, or fewer so it stays elegant?</li>
+    <li>Shop categories: Vopsele, Pigmenți, Pensule &amp; Role, Adezivi &amp; Siliconi, Scule, Protecție. Change any?</li>
+    <li>Romanian by default with an EN switch, as on the site?</li>
+    <li>Room painter: are these 10 colours and 6 wallpapers a good start, or do you want specific ones?</li>
+  </ol>
+</section>
+
+<!-- shared splash shape -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- room shading -->
+    <linearGradient id="shL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+    <radialGradient id="shB" cx=".25" cy=".35" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <linearGradient id="shR" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="shC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a27650"/><stop offset="1" stop-color="#6e4c30"/></linearGradient>
+    <!-- wallpapers -->
+    <pattern id="wp1" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#efe6d6"/><rect width="7" height="16" fill="#e2d3ba"/></pattern>
+    <pattern id="wp2" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#2b3a4a"/><circle cx="9" cy="9" r="2.2" fill="#c9a96a"/><circle cx="0" cy="0" r="1.2" fill="#c9a96a"/><circle cx="18" cy="18" r="1.2" fill="#c9a96a"/></pattern>
+    <pattern id="wp3" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f3f1ec"/><path d="M11 1l10 10-10 10L1 11z" fill="none" stroke="#b9b2a5" stroke-width="1.2"/></pattern>
+    <pattern id="wp4" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#dfe8df"/><ellipse cx="9" cy="10" rx="3" ry="7" transform="rotate(35 9 10)" fill="#7f9c7c"/><ellipse cx="23" cy="22" rx="3" ry="7" transform="rotate(-30 23 22)" fill="#6b8a69"/><path d="M9 16v10M23 28v-4" stroke="#6b8a69"/></pattern>
+    <pattern id="wp5" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#b9673f"/><path d="M0 0h24M0 6h24M6 0v6M18 6v6" stroke="#e6d8c8" stroke-width="1.2"/></pattern>
+    <pattern id="wp6" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f4d9d2"/><path d="M10 4c2-4 7-2 5 2l-5 5-5-5c-2-4 3-6 5-2z" fill="#e2a79a"/></pattern>
+    <path id="blob1"d="M35 4c6 0 7 8 12 9s11-5 14 0-4 9-2 14 10 4 9 10-9 4-11 9 4 11-2 12-8-6-13-5-6 8-12 6-1-9-6-12-11 2-12-4 7-7 6-12-9-7-6-12 10 0 13-4S29 4 35 4zM8 8a3 3 0 110 6 3 3 0 010-6zM64 50a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM60 4a2 2 0 110 4 2 2 0 010-4z"/>
+  </defs>
+</svg>
+
+<script>
+// ---- Paint can SVG
+function can(color, w=86, label=true){
+  return `<svg width="${w}" height="${w*1.12}" viewBox="0 0 100 112">
+    <ellipse cx="50" cy="104" rx="38" ry="6" fill="rgba(0,0,0,.08)"/>
+    <rect x="14" y="20" width="72" height="82" rx="4" fill="#d9d9d9"/>
+    <rect x="14" y="20" width="72" height="10" fill="#bdbdbd"/>
+    <path d="M14 30h72v18c-6 0-6 10-12 10s-6-6-11-6-5 12-11 12-5-8-10-8-6 5-11 5-6-11-11-11-6 4-6 4z" fill="${color}"/>
+    ${label?`<rect x="24" y="66" width="52" height="24" fill="#fff"/><text x="50" y="81" text-anchor="middle" font-family="Playfair Display,serif" font-size="9" letter-spacing="1.5" fill="#272727">SENTOSA</text>`:''}
+    <path d="M20 20c0-14 60-14 60 0" stroke="#999" stroke-width="2.5" fill="none"/>
+  </svg>`;
+}
+function tube(color){return `<svg width="64" height="96" viewBox="0 0 64 96"><rect x="18" y="4" width="28" height="10" fill="#272727"/><path d="M14 16h36l-4 70H18z" fill="#eee" stroke="#ccc"/><path d="M15 30h34l-1 26H16z" fill="${color}"/><rect x="20" y="86" width="24" height="6" fill="#bbb"/></svg>`}
+function brush(){return `<svg width="80" height="100" viewBox="0 0 80 100"><rect x="34" y="4" width="12" height="50" rx="5" fill="#8b5a2b"/><rect x="28" y="52" width="24" height="12" fill="#bdbdbd"/><path d="M26 64h28v28c-4 0-4-6-7-6s-3 8-7 8-3-6-7-6-3 4-7 4z" fill="#F40009"/></svg>`}
+function roller(){return `<svg width="96" height="96" viewBox="0 0 96 96"><rect x="12" y="12" width="64" height="22" rx="6" fill="#F40009"/><path d="M76 23h10v24H46v12" stroke="#272727" stroke-width="4" fill="none"/><rect x="40" y="58" width="12" height="32" rx="4" fill="#272727"/></svg>`}
+function cart(){return `<svg width="80" height="96" viewBox="0 0 80 96"><path d="M28 4h24l-4 14H32z" fill="#272727"/><rect x="20" y="18" width="40" height="72" rx="6" fill="#f5f5f5" stroke="#ccc"/><rect x="20" y="40" width="40" height="22" fill="#4a4a4a"/><text x="40" y="54" text-anchor="middle" font-size="7" fill="#fff" font-family="Lato">SILICON</text></svg>`}
+function tool(){return `<svg width="96" height="96" viewBox="0 0 96 96"><path d="M14 70l40-40 10 10-40 40z" fill="#272727"/><path d="M50 22l24 2 2 24-12-4-10-10z" fill="#bdbdbd"/><rect x="10" y="70" width="18" height="18" transform="rotate(45 19 79)" fill="#F40009"/></svg>`}
+function gloves(){return `<svg width="86" height="96" viewBox="0 0 86 96"><path d="M24 90V46l-6-22c-1-5 6-7 8-2l6 18V12c0-5 8-5 8 0v26-30c0-5 8-5 8 0v30-24c0-5 8-5 8 0v32l6-10c3-4 9-1 7 4L60 74v16z" fill="#F40009"/><rect x="24" y="82" width="36" height="8" fill="#272727"/></svg>`}
+
+const products=[
+  {n:'Vopsea lavabilă interior Premium Mat 2,5 L',p:'89,90',c:'Vopsele',art:()=>can('#F40009'),col:'#F40009',tag:'Nou'},
+  {n:'Vopsea lavabilă exterior Fațadă 15 L',p:'319,00',c:'Vopsele',art:()=>can('#e8e2d0'),col:'#c9bfa4'},
+  {n:'Pigment universal concentrat 70 ml',p:'7,49',c:'Pigmenți',art:()=>tube('#1d5fbf'),col:'#1d5fbf',tag:'Top'},
+  {n:'Email pentru lemn și metal 0,75 L',p:'42,50',c:'Vopsele',art:()=>can('#2f7d4a'),col:'#2f7d4a'},
+  {n:'Pensulă profesională 50 mm',p:'14,90',c:'Pensule & Role',art:brush,col:'#8b5a2b'},
+  {n:'Trafalet microfibră 25 cm',p:'24,90',c:'Pensule & Role',art:roller,col:'#F40009'},
+  {n:'Silicon sanitar transparent 280 ml',p:'18,90',c:'Adezivi & Siliconi',art:cart,col:'#4a4a4a'},
+  {n:'Spaclu inox 100 mm',p:'16,50',c:'Scule',art:tool,col:'#272727'},
+  {n:'Mănuși de protecție nitril',p:'9,90',c:'Protecție',art:gloves,col:'#F40009'},
+  {n:'Pigment universal concentrat ocru 70 ml',p:'7,49',c:'Pigmenți',art:()=>tube('#d39a2a'),col:'#d39a2a'},
+];
+
+function renderGrid(cat){
+  const g=document.getElementById('pgrid');
+  g.innerHTML=products.filter(p=>cat==='Toate'||p.c===cat).map((p,i)=>`
+    <div class="card">${p.tag?`<span class="tag">${p.tag}</span>`:''}
+      <div class="ph">${p.art()}</div>
+      <div class="info"><div class="nm">${p.n}</div><div class="pr">${p.p} lei</div></div>
+      <button class="add" data-col="${p.col}">+</button>
+    </div>`).join('');
+}
+renderGrid('Toate');
+document.getElementById('chips').addEventListener('click',e=>{
+  if(!e.target.classList.contains('chip'))return;
+  document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));
+  e.target.classList.add('on'); renderGrid(e.target.textContent);
+});
+
+// ---- Product detail colours
+const cols=[['Roșu Sentosa','#F40009'],['Alb Polar','#f4f4f0'],['Gri Grafit','#4a4a4a'],['Albastru Danube','#1d5fbf'],['Verde Salvie','#8fa98a'],['Ocru Ardeal','#d39a2a'],['Teracota','#b5562f']];
+const cw=document.getElementById('colors'), big=document.getElementById('bigcan');
+cw.innerHTML=cols.map((c,i)=>`<span data-i="${i}" class="${i?'':'on'}" style="background:${c[1]}"></span>`).join('');
+big.innerHTML=can('#F40009',190);
+cw.addEventListener('click',e=>{
+  const i=e.target.dataset.i; if(i===undefined)return;
+  cw.querySelectorAll('span').forEach(s=>s.classList.remove('on')); e.target.classList.add('on');
+  document.getElementById('cname').textContent=cols[i][0];
+  const pd=document.getElementById('pdimg'), r=pd.getBoundingClientRect();
+  splashAt(pd, r.width/2, r.height/2, cols[i][1], 220);
+  setTimeout(()=>big.innerHTML=can(cols[i][1],190),220);
+});
+
+// ---- Cart lines
+document.getElementById('cartlines').innerHTML=[
+  [can('#F40009',44,false),'Vopsea lavabilă interior Premium Mat','Roșu Sentosa · 2,5 L · ×1','89,90'],
+  [tube('#1d5fbf'),'Pigment universal concentrat','Albastru · 70 ml · ×2','14,98'],
+  [roller(),'Trafalet microfibră 25 cm','×2','49,80']
+].map(l=>`<div class="cline"><div class="th" style="transform:scale(.6)">${l[0]}</div><div class="d">${l[1]}<br><small>${l[2]}</small></div><div class="p">${l[3]}</div></div>`).join('');
+
+// ---- Splash engine
+function blobPath(seed){
+  // random irregular blob + droplets
+  const pts=16, R=34, P=[];
+  for(let i=0;i<pts;i++){
+    const a=i/pts*Math.PI*2, r=R*(0.78+Math.random()*0.3)*(Math.random()<.3?1.35:1);
+    P.push([50+Math.cos(a)*r,50+Math.sin(a)*r]);
+  }
+  // smooth closed curve through midpoints
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  let m=mid(P[pts-1],P[0]), d=`M${m[0].toFixed(1)} ${m[1].toFixed(1)}`;
+  for(let i=0;i<pts;i++){const q=mid(P[i],P[(i+1)%pts]); d+=`Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;}
+  let drops='';
+  for(let k=0;k<6;k++){const a=Math.random()*Math.PI*2, r=46+Math.random()*10, s=1.5+Math.random()*3.5;
+    drops+=`<circle cx="${50+Math.cos(a)*r}" cy="${50+Math.sin(a)*r}" r="${s}"/>`;}
+  return `<path d="${d}Z" stroke-linejoin="round"/>${drops}`;
+}
+function splashAt(container,x,y,color,size){
+  let fx=container.querySelector(':scope > .fx');
+  if(!fx){fx=document.createElement('div');fx.className='fx';container.appendChild(fx);}
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','-10 -10 120 120'); s.setAttribute('width',size); s.setAttribute('height',size);
+  s.classList.add('splash'); s.style.left=x+'px'; s.style.top=y+'px';
+  s.style.setProperty('--r',(Math.random()*360)+'deg');
+  s.innerHTML=`<g fill="${color}" filter="url(#none)">${blobPath()}</g>`;
+  // round the blob with a goo filter look
+  s.style.filter='drop-shadow(0 1px 0 rgba(0,0,0,.05))';
+  fx.appendChild(s); setTimeout(()=>s.remove(),950);
+}
+document.querySelectorAll('.splashable').forEach(scr=>{
+  scr.addEventListener('pointerdown',e=>{
+    const r=scr.getBoundingClientRect();
+    const add=e.target.closest('.add');
+    const col=add?add.dataset.col:'#F40009';
+    if(e.target.closest('.room'))return; // the room editor makes its own splash
+    splashAt(scr,e.clientX-r.left,e.clientY-r.top,col,add?95:52);
+    if(add||e.target.id==='addbig'){
+      scr.querySelectorAll('.cartcount').forEach(b=>{b.textContent=+b.textContent+1;b.animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.2,1.8,.4,1)'})});
+    }
+    if(e.target.id==='orderbtn'){
+      splashAt(scr,e.clientX-r.left,e.clientY-r.top,'#F40009',1400);
+    }
+  });
+});
+
+// ---- Room visualiser
+const WALLS={
+  ceil:{n:'Tavan',pts:'0,0 336,0 266,30 70,30',sh:'shC'},
+  left:{n:'Stânga',pts:'0,0 70,30 70,195 0,248',sh:'shL'},
+  back:{n:'Fundal',pts:'70,30 266,30 266,195 70,195',sh:'shB'},
+  right:{n:'Dreapta',pts:'336,0 266,30 266,195 336,248',sh:'shR'},
+};
+const ORIG={ceil:'#f6f5f2',left:'#ece8e1',back:'#ece8e1',right:'#ece8e1'};
+function roomSVG(id,interactive){
+  const walls=Object.entries(WALLS).map(([k,w])=>`
+    <g class="wall" data-w="${k}"><polygon class="paint" points="${w.pts}" fill="${ORIG[k]}"/><polygon points="${w.pts}" fill="url(#${w.sh})" pointer-events="none"/></g>`).join('');
+  return `<svg class="room" id="${id}" viewBox="0 0 336 300">
+    ${walls}
+    <polygon points="0,248 70,195 266,195 336,248 336,300 0,300" fill="url(#wood)"/>
+    <path d="M0 262L70 205M0 280L70 215M336 262L266 205M336 280L266 215M120 195L90 300M168 195V300M216 195L246 300" stroke="rgba(0,0,0,.12)"/>
+    <polygon points="70,195 266,195 266,191 70,191" fill="#fff" opacity=".7" pointer-events="none"/>
+    <!-- window on left wall -->
+    <polygon points="14,58 56,74 56,150 14,166" fill="#cfe6f5" pointer-events="none"/>
+    <polygon points="14,58 56,74 56,150 14,166" fill="none" stroke="#fff" stroke-width="4" pointer-events="none"/>
+    <path d="M35 66V158M14 112L56 112" stroke="#fff" stroke-width="3" pointer-events="none"/>
+    <polygon points="14,166 56,150 90,205 30,250" fill="#fff" opacity=".12" pointer-events="none"/>
+    <!-- picture frame -->
+    <rect x="146" y="56" width="46" height="34" fill="#272727" pointer-events="none"/><rect x="150" y="60" width="38" height="26" fill="#F40009" pointer-events="none"/>
+    <path d="M150 86l12-12 8 7 7-9 11 14z" fill="#4a4a4a" pointer-events="none"/>
+    <!-- lamp -->
+    <path d="M100 190V92" stroke="#272727" stroke-width="2" pointer-events="none"/><path d="M88 92h24l-5-16h-14z" fill="#e9dcc3" pointer-events="none"/><ellipse cx="100" cy="191" rx="9" ry="2.5" fill="#272727" pointer-events="none"/>
+    <!-- sofa -->
+    <ellipse cx="170" cy="212" rx="78" ry="6" fill="rgba(0,0,0,.25)" pointer-events="none"/>
+    <rect x="114" y="132" width="112" height="44" rx="6" fill="#5b5b5b" pointer-events="none"/>
+    <rect x="108" y="166" width="124" height="34" rx="5" fill="#4a4a4a" pointer-events="none"/>
+    <rect x="102" y="150" width="16" height="52" rx="5" fill="#3d3d3d" pointer-events="none"/><rect x="222" y="150" width="16" height="52" rx="5" fill="#3d3d3d" pointer-events="none"/>
+    <rect x="128" y="146" width="28" height="22" rx="4" fill="#F40009" pointer-events="none"/><rect x="184" y="146" width="28" height="22" rx="4" fill="#d6d0c4" pointer-events="none"/>
+    <!-- plant -->
+    <path d="M294 228c-18-20-22-48-6-62M294 228c4-26 18-44 30-46M294 228c-4-30 2-58 12-70M294 228c-26-10-36-26-38-40" stroke="#4f7a4c" stroke-width="7" fill="none" stroke-linecap="round" pointer-events="none"/>
+    <path d="M282 226h24l-3 34h-18z" fill="#b5562f" pointer-events="none"/>
+    ${interactive?'<polygon class="sel" id="selpoly" points=""/>':''}
+  </svg>`;
+}
+document.getElementById('roomScan').innerHTML=roomSVG('rs',false);
+document.getElementById('roomEdit').innerHTML=roomSVG('re',true);
+
+const VCOL=[['Roșu Sentosa','#F40009'],['Alb Polar','#f4f4f0'],['Bej Nisip','#e3d5bd'],['Gri Grafit','#5a5a5a'],['Albastru Danube','#3f6fae'],['Bleumarin','#1f2f4a'],['Verde Salvie','#9db39a'],['Ocru Ardeal','#d39a2a'],['Teracota','#b5562f'],['Roz Pudră','#e9c2ba']];
+const VWP=[['Dungi Crem','url(#wp1)'],['Puncte Aurii','url(#wp2)'],['Romb Clasic','url(#wp3)'],['Frunze Salvie','url(#wp4)'],['Cărămidă','url(#wp5)'],['Inimioare Roz','url(#wp6)']];
+let vmode='c', cur=VCOL[0], selW='back', state={...ORIG}, names={ceil:'Original',left:'Original',back:'Original',right:'Original'}, hist=[];
+const re=document.getElementById('re');
+function paint(){
+  Object.keys(WALLS).forEach(k=>re.querySelector(`[data-w=${k}] .paint`).setAttribute('fill',state[k]));
+  document.getElementById('selpoly').setAttribute('points',WALLS[selW].pts);
+  document.getElementById('selwall').textContent='Perete selectat: '+WALLS[selW].n;
+  document.getElementById('selname').textContent=names[selW];
+  document.getElementById('legend').innerHTML=Object.entries(WALLS).map(([k,w])=>`<span><i style="background:${state[k].startsWith('url')?'#999':state[k]}"></i>${w.n}: ${names[k]}</span>`).join('');
+}
+function apply(k){hist.push([{...state},{...names}]); state[k]=cur[1]; names[k]=cur[0]; paint();}
+function swatches(){
+  const box=document.getElementById('vsw'); const list=vmode==='c'?VCOL:VWP;
+  box.className='swrow'+(vmode==='w'?' wp':'');
+  box.innerHTML=list.map((c,i)=>`<span data-i="${i}" title="${c[0]}" style="background:${vmode==='c'?c[1]:'#fff'}">${vmode==='w'?`<svg width="36" height="36"><rect width="36" height="36" fill="${c[1]}"/></svg>`:''}</span>`).join('');
+  box.querySelectorAll('span svg').forEach(s=>s.style.display='block');
+}
+document.getElementById('vtabs').addEventListener('click',e=>{
+  const t=e.target.dataset.t; if(!t)return; vmode=t;
+  document.querySelectorAll('#vtabs span').forEach(s=>s.classList.toggle('on',s.dataset.t===t)); swatches();
+});
+document.getElementById('vsw').addEventListener('click',e=>{
+  const sp=e.target.closest('span'); if(!sp)return;
+  const list=vmode==='c'?VCOL:VWP; cur=list[sp.dataset.i];
+  document.querySelectorAll('#vsw span').forEach(s=>s.classList.toggle('on',s===sp));
+  apply(selW);
+});
+re.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.wall'); if(!g)return;
+  selW=g.dataset.w; apply(selW);
+  const scr=re.closest('.screen'), r=scr.getBoundingClientRect();
+  splashAt(scr,e.clientX-r.left,e.clientY-r.top,cur[1].startsWith('url')?'#272727':cur[1],48);
+});
+document.getElementById('undoBtn').addEventListener('click',()=>{const h=hist.pop(); if(h){state=h[0];names=h[1];paint();}});
+const bb=document.getElementById('beforeBtn');
+bb.addEventListener('pointerdown',()=>{bb.classList.add('on');Object.keys(WALLS).forEach(k=>re.querySelector(`[data-w=${k}] .paint`).setAttribute('fill',ORIG[k]));});
+['pointerup','pointerleave'].forEach(ev=>bb.addEventListener(ev,()=>{if(bb.classList.contains('on')){bb.classList.remove('on');paint();}}));
+// start with a demo: back wall red, right wall sage
+cur=VCOL[6]; apply('right'); cur=VCOL[0]; apply('back'); hist=[]; swatches();
+document.querySelector('#vsw span').classList.add('on');
+
+// ---- Scroll-reveal counters on About
+const about=document.getElementById('aboutScroll');
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting||en.target.classList.contains('seen'))return;
+  en.target.classList.add('seen');
+  const n=en.target.querySelector('.num'), to=+n.dataset.to; const t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/900); const v=Math.round(to*(1-Math.pow(1-k,3)));
+    n.textContent=v.toLocaleString('ro-RO'); if(k<1)requestAnimationFrame(step);})(t0);
+}),{root:about,threshold:.6});
+about.querySelectorAll('.stat').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

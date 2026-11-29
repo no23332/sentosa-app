@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romanian: the default language, as on sentosaeurope.com -->
+<resources>
+    <string name="app_name">Sentosa</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">Acasă</string>
+    <string name="tab_about">Despre</string>
+    <string name="tab_shop">Magazin</string>
+    <string name="tab_contact">Contact</string>
+    <string name="tab_cart">Coș</string>
+
+    <string name="lang_switch">RO | EN</string>
+    <string name="b2b_pill">B2B →</string>
+    <string name="back">Înapoi</string>
+
+    <!-- Home -->
+    <string name="home_hero">Bun venit la Sentosa, legătura ta cu piața de bricolaj din România.</string>
+    <string name="home_cta">Descoperă produsele</string>
+    <string name="home_scroll">↓ DERULEAZĂ</string>
+    <string name="home_video_title">Welcome to Sentosa!</string>
+    <string name="home_no1">Sentosa este distribuitorul nr. 1 de produse de bricolaj din România</string>
+    <string name="home_since">– Din anul 2000.</string>
+    <string name="promo_title">Probează culoarea\npe peretele tău</string>
+    <string name="promo_text">Fă o poză camerei și vopsește pereții cu un deget.</string>
+    <string name="promo_cta">Încearcă acum →</string>
+
+    <!-- About -->
+    <string name="about_coverage">Acoperire națională de 99%</string>
+    <string name="stat_warehouses">depozite proprii</string>
+    <string name="stat_cars">autoturisme vânzări</string>
+    <string name="stat_trucks">camioane</string>
+    <string name="stat_employees">angajați</string>
+    <string name="stat_clients">clienți B2B</string>
+    <string name="stat_partners">parteneri europeni</string>
+    <string name="about_b2b_link">Ești deja partener? Comandă în portalul Sentosa B2B →</string>
+    <string name="about_partners_title">40 de parteneri europeni</string>
+    <string name="about_partners_text">Din 2013, peste 40 de parteneri europeni au ales Sentosa pentru a-și distribui produsele. Astăzi, portofoliul nostru cuprinde aproximativ 2.000 de articole distribuite.</string>
+    <string name="about_chart_caption">Evoluția numărului de articole distribuite de Sentosa, 2010–2025</string>
+    <string name="about_storage_pre">Dar am putea distribui cu ușurință și mai multe, pentru că avem</string>
+    <string name="about_storage_title">25.000 m² de spațiu de depozitare</string>
+    <string name="about_storage_sub">– Așa este, 2,5 hectare.</string>
+    <string name="awards_title">Premii</string>
+    <string name="award1_place">Locul 2</string>
+    <string name="award1_meta">2014 · CCIR</string>
+    <string name="award1_text">Locul 2 între IMM-urile din domeniu, acordat de Camera de Comerț și Industrie a României.</string>
+    <string name="award2_place">Campion în Business</string>
+    <string name="award2_meta">2013 · Sălaj</string>
+    <string name="award2_text">Campion în business în județul Sălaj, pe baza rezultatelor financiare.</string>
+    <string name="award3_place">Locul 1</string>
+    <string name="award3_meta">2016 · CCI Sălaj</string>
+    <string name="award3_text">Locul 1 în topul IMM-urilor din județul Sălaj.</string>
+
+    <!-- Shop -->
+    <string name="shop_title">Magazin</string>
+    <string name="shop_search">Caută vopsea, pensule, scule…</string>
+    <string name="shop_demo">Magazin demonstrativ: produsele și prețurile sunt fictive.</string>
+    <string name="shop_empty">Niciun produs găsit.</string>
+    <string name="cat_all">Toate</string>
+    <string name="cat_paints">Vopsele</string>
+    <string name="cat_pigments">Pigmenți</string>
+    <string name="cat_brushes">Pensule &amp; Role</string>
+    <string name="cat_adhesives">Adezivi &amp; Siliconi</string>
+    <string name="cat_tools">Scule</string>
+    <string name="cat_protection">Protecție</string>
+    <string name="cat_wallpaper">Tapet</string>
+    <string name="added_to_cart">Adăugat în coș</string>
+
+    <!-- Product -->
+    <string name="pd_color">Culoare</string>
+    <string name="pd_size">Cantitate</string>
+    <string name="pd_qty">Bucăți</string>
+    <string name="pd_add">Adaugă în coș</string>
+    <string name="pd_try_wall">Vezi pe peretele tău</string>
+    <string name="pd_demo_note">(Descriere demonstrativă.)</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Coșul tău</string>
+    <string name="cart_empty">Coșul este gol.</string>
+    <string name="cart_go_shop">Mergi la magazin</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_delivery">Livrare</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_free">Gratuită</string>
+    <string name="cart_free_hint">Livrare gratuită peste 300 lei</string>
+    <string name="cart_shipping">Date livrare</string>
+    <string name="cart_name">Nume</string>
+    <string name="cart_phone">Telefon</string>
+    <string name="cart_address">Adresă livrare</string>
+    <string name="cart_payment">Plată</string>
+    <string name="pay_cod">Ramburs</string>
+    <string name="pay_card">Card (demo)</string>
+    <string name="cart_place">Plasează comanda</string>
+    <string name="cart_demo_note">Comandă demonstrativă. Nu se trimite nimic și nu se percepe nicio plată.</string>
+    <string name="cart_fill_all">Completează numele, telefonul și adresa.</string>
+    <string name="cart_swipe_hint">Glisează un produs spre stânga ca să-l ștergi.</string>
+
+    <!-- Confirmation -->
+    <string name="done_title">Mulțumim!</string>
+    <string name="done_text">Comanda demo %1$s a fost înregistrată.\nTe contactăm în curând.</string>
+    <string name="done_back">Înapoi la magazin</string>
+
+    <!-- Contact -->
+    <string name="contact_hero">Ia legătura cu noi</string>
+    <string name="contact_hero_sub">– Suntem prietenoși și deschiși la orice fel de discuție.</string>
+    <string name="contact_form_title">Lasă-ne un mesaj</string>
+    <string name="f_first">Prenume</string>
+    <string name="f_last">Nume</string>
+    <string name="f_email">Adresă de email</string>
+    <string name="f_subject">Subiect</string>
+    <string name="f_message">Mesaj</string>
+    <string name="f_send">Trimite</string>
+    <string name="f_required">Completează toate câmpurile.</string>
+    <string name="f_bad_email">Adresa de email nu pare corectă.</string>
+    <string name="visit_title">Vizitează-ne</string>
+    <string name="visit_address">Str. Fabricii de Zahăr nr. 109,\nCluj-Napoca, România</string>
+    <string name="visit_maps">Deschide în Google Maps</string>
+    <string name="no_app">Nu am găsit o aplicație care să deschidă asta.</string>
+
+    <!-- Visualizer -->
+    <string name="viz_kicker">PROBEAZĂ CULOAREA</string>
+    <string name="viz_title">Cum ar arăta camera ta?</string>
+    <string name="viz_intro">Încarcă o poză. Atingi un perete, iar aplicația îl recunoaște și îl vopsește.</string>
+    <string name="viz_camera">Fă o poză</string>
+    <string name="viz_gallery">Alege din galerie</string>
+    <string name="viz_sample">Folosește o cameră exemplu</string>
+    <string name="viz_step1">Fotografiezi camera, ziua, cu pereții cât mai vizibili.</string>
+    <string name="viz_step2">Atingi un perete: AI-ul de pe telefon îl separă de restul. Poza nu pleacă de pe telefon.</string>
+    <string name="viz_step3">Alegi o culoare sau un tapet. Fiecare perete poate avea alt model.</string>
+    <string name="viz_preparing">Se pregătește poza…</string>
+    <string name="viz_tap_hint">Atinge un perete ca să-l vopsești</string>
+    <string name="viz_detecting">Se detectează peretele…</string>
+    <string name="viz_tab_colors">Culori</string>
+    <string name="viz_tab_wallpaper">Tapet</string>
+    <string name="viz_selected">Perete selectat: %1$s</string>
+    <string name="viz_none_selected">Niciun perete selectat</string>
+    <string name="viz_wall_n">Perete %1$d</string>
+    <string name="viz_add_cart">Adaugă în coș →</string>
+    <string name="viz_mode_paint">Vopsește</string>
+    <string name="viz_mode_add">+ Extinde</string>
+    <string name="viz_mode_erase">Șterge</string>
+    <string name="viz_mode_help_add">Atinge o zonă ratată ca s-o adaugi peretelui selectat.</string>
+    <string name="viz_mode_help_erase">Atinge o zonă vopsită greșit ca s-o ștergi.</string>
+    <string name="viz_before">Ține apăsat pentru original</string>
+    <string name="viz_undo">Anulează</string>
+    <string name="viz_share">Trimite</string>
+    <string name="viz_save">Salvează</string>
+    <string name="viz_saved">Salvat în Galerie (Pictures/Sentosa).</string>
+    <string name="viz_error">Nu am putut deschide poza.</string>
+    <string name="viz_seg_error">Nu am reușit să găsesc peretele. Încearcă alt punct.</string>
+    <string name="viz_new_photo">Altă poză</string>
+    <string name="wall_ceiling">Tavan</string>
+    <string name="wall_left">Stânga</string>
+    <string name="wall_back">Fundal</string>
+    <string name="wall_right">Dreapta</string>
+</resources>

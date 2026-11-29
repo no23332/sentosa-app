@@ -1,0 +1,127 @@
+{
+  "_note": "Demo catalogue: all products and prices are fictional. Prices are in bani (1 leu = 100 bani). Edit freely; no code changes needed.",
+  "palette": [
+    {"id": "rosu",      "ro": "Roșu Sentosa",    "en": "Sentosa Red",     "hex": "#F40009"},
+    {"id": "alb",       "ro": "Alb Polar",       "en": "Polar White",     "hex": "#F4F4F0"},
+    {"id": "bej",       "ro": "Bej Nisip",       "en": "Sand Beige",      "hex": "#E3D5BD"},
+    {"id": "grafit",    "ro": "Gri Grafit",      "en": "Graphite Grey",   "hex": "#5A5A5A"},
+    {"id": "danube",    "ro": "Albastru Danube", "en": "Danube Blue",     "hex": "#3F6FAE"},
+    {"id": "bleumarin", "ro": "Bleumarin",       "en": "Navy",            "hex": "#1F2F4A"},
+    {"id": "salvie",    "ro": "Verde Salvie",    "en": "Sage Green",      "hex": "#9DB39A"},
+    {"id": "ocru",      "ro": "Ocru Ardeal",     "en": "Transylvania Ochre", "hex": "#D39A2A"},
+    {"id": "teracota",  "ro": "Teracota",        "en": "Terracotta",      "hex": "#B5562F"},
+    {"id": "roz",       "ro": "Roz Pudră",       "en": "Powder Pink",     "hex": "#E9C2BA"}
+  ],
+  "wallpapers": [
+    {"id": "dungi",   "ro": "Dungi Crem",     "en": "Cream Stripes",  "pattern": "stripes"},
+    {"id": "puncte",  "ro": "Puncte Aurii",   "en": "Golden Dots",    "pattern": "dots"},
+    {"id": "romb",    "ro": "Romb Clasic",    "en": "Classic Diamond","pattern": "diamond"},
+    {"id": "frunze",  "ro": "Frunze Salvie",  "en": "Sage Leaves",    "pattern": "leaves"},
+    {"id": "caramida","ro": "Cărămidă",       "en": "Brick",          "pattern": "brick"},
+    {"id": "inimi",   "ro": "Inimioare Roz",  "en": "Pink Hearts",    "pattern": "hearts"}
+  ],
+  "products": [
+    {
+      "id": "p-lavabila-int", "cat": "paints", "art": "can", "color": "#F40009", "tag": "Nou",
+      "ro": "Vopsea lavabilă interior Premium Mat", "en": "Premium Matt interior washable paint",
+      "descRo": "Vopsea lavabilă pentru pereți interiori, acoperire foarte bună, lavabilitate ridicată. Randament ~12 m²/L/strat.",
+      "descEn": "Washable paint for interior walls, excellent coverage, high washability. Yield ~12 m²/L/coat.",
+      "useAllColors": true, "visualizer": true,
+      "sizes": [{"label": "1 L", "price": 4290}, {"label": "2,5 L", "price": 8990}, {"label": "5 L", "price": 16490}, {"label": "15 L", "price": 42900}]
+    },
+    {
+      "id": "p-fatada", "cat": "paints", "art": "can", "color": "#E8E2D0",
+      "ro": "Vopsea lavabilă exterior Fațadă", "en": "Exterior façade washable paint",
+      "descRo": "Vopsea pentru fațade, rezistentă la intemperii și UV.", "descEn": "Façade paint, weather and UV resistant.",
+      "colors": ["alb", "bej", "grafit", "teracota"], "visualizer": true,
+      "sizes": [{"label": "5 L", "price": 11900}, {"label": "15 L", "price": 31900}]
+    },
+    {
+      "id": "p-email", "cat": "paints", "art": "can", "color": "#2F7D4A",
+      "ro": "Email pentru lemn și metal", "en": "Enamel for wood and metal",
+      "descRo": "Email lucios, uscare rapidă, pentru uși, garduri și balustrade.", "descEn": "Glossy, fast-drying enamel for doors, fences and railings.",
+      "colors": ["rosu", "alb", "grafit", "bleumarin", "salvie"],
+      "sizes": [{"label": "0,75 L", "price": 4250}, {"label": "2,5 L", "price": 11900}]
+    },
+    {
+      "id": "p-amorsa", "cat": "paints", "art": "can", "color": "#F4F4F0",
+      "ro": "Amorsă acrilică universală", "en": "Universal acrylic primer",
+      "descRo": "Pregătește pereții pentru vopsire și uniformizează absorbția.", "descEn": "Prepares walls for painting and evens out absorption.",
+      "sizes": [{"label": "5 L", "price": 6990}, {"label": "10 L", "price": 12490}]
+    },
+    {
+      "id": "p-pigment", "cat": "pigments", "art": "tube", "color": "#3F6FAE", "tag": "Top",
+      "ro": "Pigment universal concentrat", "en": "Universal concentrated pigment",
+      "descRo": "Pigment pentru nuanțarea vopselelor lavabile albe, interior/exterior.", "descEn": "Pigment for tinting white washable paints, interior/exterior.",
+      "colors": ["rosu", "danube", "bleumarin", "salvie", "ocru", "teracota", "grafit"],
+      "sizes": [{"label": "70 ml", "price": 749}, {"label": "200 ml", "price": 1790}]
+    },
+    {
+      "id": "p-pensula", "cat": "brushes", "art": "brush", "color": "#8B5A2B",
+      "ro": "Pensulă profesională", "en": "Professional brush",
+      "descRo": "Fir sintetic, pentru vopsele pe bază de apă și solvent.", "descEn": "Synthetic bristles, for water- and solvent-based paints.",
+      "sizes": [{"label": "25 mm", "price": 990}, {"label": "50 mm", "price": 1490}, {"label": "75 mm", "price": 1990}]
+    },
+    {
+      "id": "p-trafalet", "cat": "brushes", "art": "roller", "color": "#F40009",
+      "ro": "Trafalet microfibră", "en": "Microfibre paint roller",
+      "descRo": "Pentru suprafețe netede, nu lasă scame.", "descEn": "For smooth surfaces, lint-free.",
+      "sizes": [{"label": "18 cm", "price": 1890}, {"label": "25 cm", "price": 2490}]
+    },
+    {
+      "id": "p-tava", "cat": "brushes", "art": "tray", "color": "#272727",
+      "ro": "Tăviță vopsit cu grătar", "en": "Paint tray with grid",
+      "descRo": "Tăviță robustă din plastic, pentru role până la 25 cm.", "descEn": "Sturdy plastic tray for rollers up to 25 cm.",
+      "sizes": [{"label": "25 cm", "price": 1290}]
+    },
+    {
+      "id": "p-silicon", "cat": "adhesives", "art": "cartridge", "color": "#4A4A4A",
+      "ro": "Silicon sanitar transparent", "en": "Transparent sanitary silicone",
+      "descRo": "Rezistent la mucegai, pentru băi și bucătării.", "descEn": "Mould resistant, for bathrooms and kitchens.",
+      "sizes": [{"label": "280 ml", "price": 1890}]
+    },
+    {
+      "id": "p-adeziv", "cat": "adhesives", "art": "cartridge", "color": "#F40009",
+      "ro": "Adeziv de montaj extra-puternic", "en": "Extra-strong mounting adhesive",
+      "descRo": "Lipește fără cuie lemn, piatră, metal și plastic.", "descEn": "Bonds wood, stone, metal and plastic without nails.",
+      "sizes": [{"label": "290 ml", "price": 2490}]
+    },
+    {
+      "id": "p-banda", "cat": "adhesives", "art": "tape", "color": "#E3C35A",
+      "ro": "Bandă de mascare", "en": "Masking tape",
+      "descRo": "Se dezlipește curat, pentru margini drepte.", "descEn": "Peels off cleanly, for sharp edges.",
+      "sizes": [{"label": "25 mm × 50 m", "price": 890}, {"label": "48 mm × 50 m", "price": 1390}]
+    },
+    {
+      "id": "p-spaclu", "cat": "tools", "art": "tool", "color": "#272727",
+      "ro": "Șpaclu inox", "en": "Stainless steel putty knife",
+      "descRo": "Lamă flexibilă din inox, mâner ergonomic.", "descEn": "Flexible stainless blade, ergonomic handle.",
+      "sizes": [{"label": "60 mm", "price": 1290}, {"label": "100 mm", "price": 1650}]
+    },
+    {
+      "id": "p-cutter", "cat": "tools", "art": "cutter", "color": "#F40009",
+      "ro": "Cutter profesional", "en": "Professional cutter",
+      "descRo": "Lamă de 18 mm, blocare automată.", "descEn": "18 mm blade, auto-lock.",
+      "sizes": [{"label": "18 mm", "price": 1490}]
+    },
+    {
+      "id": "p-manusi", "cat": "protection", "art": "gloves", "color": "#F40009",
+      "ro": "Mănuși de protecție nitril", "en": "Nitrile protective gloves",
+      "descRo": "Rezistente la vopsele și solvenți.", "descEn": "Resistant to paints and solvents.",
+      "sizes": [{"label": "M", "price": 990}, {"label": "L", "price": 990}, {"label": "XL", "price": 1090}]
+    },
+    {
+      "id": "p-folie", "cat": "protection", "art": "sheet", "color": "#9FC6E8",
+      "ro": "Folie de protecție 4 × 5 m", "en": "Protective sheet 4 × 5 m",
+      "descRo": "Protejează mobila și podeaua în timpul zugrăvirii.", "descEn": "Protects furniture and floors while painting.",
+      "sizes": [{"label": "4 × 5 m", "price": 690}]
+    },
+    {
+      "id": "p-tapet", "cat": "wallpaper", "art": "wallroll", "color": "#DFE8DF",
+      "ro": "Tapet vlies decorativ", "en": "Decorative non-woven wallpaper",
+      "descRo": "Tapet lavabil pe suport vlies, se aplică ușor. Rolă 0,53 × 10 m.", "descEn": "Washable non-woven wallpaper, easy to hang. Roll 0.53 × 10 m.",
+      "useAllWallpapers": true, "visualizer": true,
+      "sizes": [{"label": "1 rolă", "price": 7990}, {"label": "5 role", "price": 37900}]
+    }
+  ]
+}

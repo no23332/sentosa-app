@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sentosa_red">#F40009</color>
+    <color name="sentosa_dark">#272727</color>
+
+    <style name="Theme.Sentosa" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sentosa_dark</item>
+    </style>
+
+    <!-- Android launch screen: red, with the white paint-splash icon -->
+    <style name="Theme.Sentosa.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sentosa_red</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launch</item>
+        <item name="postSplashScreenTheme">@style/Theme.Sentosa</item>
+    </style>
+</resources>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sentosa</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_about">About</string>
+    <string name="tab_shop">Shop</string>
+    <string name="tab_contact">Contact</string>
+    <string name="tab_cart">Cart</string>
+
+    <string name="lang_switch">EN | RO</string>
+    <string name="b2b_pill">B2B →</string>
+    <string name="back">Back</string>
+
+    <string name="home_hero">Welcome to Sentosa, your connection to Romania\'s DIY market.</string>
+    <string name="home_cta">Discover products</string>
+    <string name="home_scroll">↓ SCROLL</string>
+    <string name="home_video_title">Welcome to Sentosa!</string>
+    <string name="home_no1">Sentosa is Romania\'s No.1 DIY distributor</string>
+    <string name="home_since">– Since 2000.</string>
+    <string name="promo_title">Try the colour\non your own wall</string>
+    <string name="promo_text">Take a photo of your room and paint the walls with a finger.</string>
+    <string name="promo_cta">Try it now →</string>
+
+    <string name="about_coverage">99% country coverage</string>
+    <string name="stat_warehouses">own warehouses</string>
+    <string name="stat_cars">sales cars</string>
+    <string name="stat_trucks">trucks</string>
+    <string name="stat_employees">employees</string>
+    <string name="stat_clients">B2B clients</string>
+    <string name="stat_partners">European partners</string>
+    <string name="about_b2b_link">Already a partner? Order online in the Sentosa B2B portal →</string>
+    <string name="about_partners_title">40 European partners</string>
+    <string name="about_partners_text">Since 2013, more than 40 European partners have chosen Sentosa to distribute their products. Today our portfolio holds about 2,000 distributed items.</string>
+    <string name="about_chart_caption">Number of items distributed by Sentosa, 2010–2025</string>
+    <string name="about_storage_pre">But we could easily distribute even more, because we have</string>
+    <string name="about_storage_title">25,000 m² of storage space</string>
+    <string name="about_storage_sub">– That\'s right, 2.5 hectares.</string>
+    <string name="awards_title">Awards</string>
+    <string name="award1_place">2nd place</string>
+    <string name="award1_meta">2014 · CCIR</string>
+    <string name="award1_text">2nd place among SMEs in its field, awarded by the Chamber of Commerce and Industry of Romania.</string>
+    <string name="award2_place">Business champion</string>
+    <string name="award2_meta">2013 · Sălaj</string>
+    <string name="award2_text">Business champion of Sălaj county, based on financial results.</string>
+    <string name="award3_place">1st place</string>
+    <string name="award3_meta">2016 · CCI Sălaj</string>
+    <string name="award3_text">1st place in the ranking of SMEs in Sălaj county.</string>
+
+    <string name="shop_title">Shop</string>
+    <string name="shop_search">Search paint, brushes, tools…</string>
+    <string name="shop_demo">Demo shop: products and prices are fictional.</string>
+    <string name="shop_empty">No products found.</string>
+    <string name="cat_all">All</string>
+    <string name="cat_paints">Paints</string>
+    <string name="cat_pigments">Pigments</string>
+    <string name="cat_brushes">Brushes &amp; Rollers</string>
+    <string name="cat_adhesives">Adhesives &amp; Silicones</string>
+    <string name="cat_tools">Tools</string>
+    <string name="cat_protection">Protection</string>
+    <string name="cat_wallpaper">Wallpaper</string>
+    <string name="added_to_cart">Added to cart</string>
+
+    <string name="pd_color">Colour</string>
+    <string name="pd_size">Size</string>
+    <string name="pd_qty">Quantity</string>
+    <string name="pd_add">Add to cart</string>
+    <string name="pd_try_wall">See it on your wall</string>
+    <string name="pd_demo_note">(Demo description.)</string>
+
+    <string name="cart_title">Your cart</string>
+    <string name="cart_empty">Your cart is empty.</string>
+    <string name="cart_go_shop">Go to the shop</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_delivery">Delivery</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_free">Free</string>
+    <string name="cart_free_hint">Free delivery over 300 lei</string>
+    <string name="cart_shipping">Delivery details</string>
+    <string name="cart_name">Name</string>
+    <string name="cart_phone">Phone</string>
+    <string name="cart_address">Delivery address</string>
+    <string name="cart_payment">Payment</string>
+    <string name="pay_cod">Cash on delivery</string>
+    <string name="pay_card">Card (demo)</string>
+    <string name="cart_place">Place order</string>
+    <string name="cart_demo_note">Demo order. Nothing is sent and nothing is charged.</string>
+    <string name="cart_fill_all">Please fill in name, phone and address.</string>
+    <string name="cart_swipe_hint">Swipe a product to the left to remove it.</string>
+
+    <string name="done_title">Thank you!</string>
+    <string name="done_text">Demo order %1$s has been registered.\nWe will contact you soon.</string>
+    <string name="done_back">Back to the shop</string>
+
+    <string name="contact_hero">Get in touch</string>
+    <string name="contact_hero_sub">– We\'re friendly and open to any kind of conversation.</string>
+    <string name="contact_form_title">Leave us a message</string>
+    <string name="f_first">First name</string>
+    <string name="f_last">Last name</string>
+    <string name="f_email">Email address</string>
+    <string name="f_subject">Subject</string>
+    <string name="f_message">Message</string>
+    <string name="f_send">Send</string>
+    <string name="f_required">Please fill in all fields.</string>
+    <string name="f_bad_email">That email address doesn\'t look right.</string>
+    <string name="visit_title">Visit us</string>
+    <string name="visit_address">109 Fabricii de Zahăr Street,\nCluj-Napoca, Romania</string>
+    <string name="visit_maps">Open in Google Maps</string>
+    <string name="no_app">No app found to open this.</string>
+
+    <string name="viz_kicker">TRY THE COLOUR</string>
+    <string name="viz_title">How would your room look?</string>
+    <string name="viz_intro">Upload a photo. Tap a wall and the app recognises it and paints it.</string>
+    <string name="viz_camera">Take a photo</string>
+    <string name="viz_gallery">Choose from gallery</string>
+    <string name="viz_sample">Use a sample room</string>
+    <string name="viz_step1">Photograph the room in daylight, with the walls clearly visible.</string>
+    <string name="viz_step2">Tap a wall: the AI on your phone separates it from the rest. The photo never leaves your phone.</string>
+    <string name="viz_step3">Pick a colour or a wallpaper. Every wall can be different.</string>
+    <string name="viz_preparing">Preparing the photo…</string>
+    <string name="viz_tap_hint">Tap a wall to paint it</string>
+    <string name="viz_detecting">Detecting the wall…</string>
+    <string name="viz_tab_colors">Colours</string>
+    <string name="viz_tab_wallpaper">Wallpaper</string>
+    <string name="viz_selected">Selected wall: %1$s</string>
+    <string name="viz_none_selected">No wall selected</string>
+    <string name="viz_wall_n">Wall %1$d</string>
+    <string name="viz_add_cart">Add to cart →</string>
+    <string name="viz_mode_paint">Paint</string>
+    <string name="viz_mode_add">+ Extend</string>
+    <string name="viz_mode_erase">Erase</string>
+    <string name="viz_mode_help_add">Tap a missed area to add it to the selected wall.</string>
+    <string name="viz_mode_help_erase">Tap a wrongly painted area to erase it.</string>
+    <string name="viz_before">Hold to see the original</string>
+    <string name="viz_undo">Undo</string>
+    <string name="viz_share">Share</string>
+    <string name="viz_save">Save</string>
+    <string name="viz_saved">Saved to Gallery (Pictures/Sentosa).</string>
+    <string name="viz_error">Could not open the photo.</string>
+    <string name="viz_seg_error">Could not find the wall. Try another spot.</string>
+    <string name="viz_new_photo">New photo</string>
+    <string name="wall_ceiling">Ceiling</string>
+    <string name="wall_left">Left</string>
+    <string name="wall_back">Back</string>
+    <string name="wall_right">Right</string>
+</resources>
