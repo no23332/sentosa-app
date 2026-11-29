@@ -204,7 +204,13 @@ class VisualizerViewModel(
             }
             EditMode.Erase -> {
                 val target = hit ?: return
-                findRegion(x, y) { region ->
+                findRegion(x, y, preferObject = true) { region ->
+                    // never wipe (almost) the whole wall in one tap: that is not what erasing means
+                    val inTarget = target.hard.indices.count { target.hard[it] && region[it] }
+                    if (inTarget > target.hard.count { it } * 0.8) {
+                        _state.update { it.copy(message = R.string.viz_seg_error) }
+                        return@findRegion
+                    }
                     val layers = st.layers.mapNotNull { if (it.id == target.id) it.minus(region) else it }
                     commit(layers, layers.firstOrNull { it.id == target.id }?.id)
                 }
@@ -212,11 +218,11 @@ class VisualizerViewModel(
         }
     }
 
-    private fun findRegion(x: Int, y: Int, onFound: suspend (BooleanArray) -> Unit) {
+    private fun findRegion(x: Int, y: Int, preferObject: Boolean = false, onFound: suspend (BooleanArray) -> Unit) {
         val f = finder ?: return
         viewModelScope.launch {
             _state.update { it.copy(busy = true, message = null) }
-            val region = f.regionAt(x, y)
+            val region = f.regionAt(x, y, preferObject)
             if (region == null) {
                 _state.update { it.copy(busy = false, message = R.string.viz_seg_error) }
             } else {

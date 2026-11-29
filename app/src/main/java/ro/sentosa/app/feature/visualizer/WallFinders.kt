@@ -16,7 +16,7 @@ import kotlin.math.max
 /** Finds the region (a wall, or a piece of furniture) under a tapped point. */
 interface WallFinder : AutoCloseable {
     /** A mask the size of the photo, or null if nothing sensible was found. */
-    suspend fun regionAt(x: Int, y: Int): BooleanArray?
+    suspend fun regionAt(x: Int, y: Int, preferObject: Boolean = false): BooleanArray?
     override fun close() {}
 }
 
@@ -68,9 +68,17 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
      *    edge. If the room model has no answer, the magic-touch AI
      *    and the smart fill are used as before.
      */
-    override suspend fun regionAt(x: Int, y: Int): BooleanArray? = withContext(Dispatchers.Default) {
+    override suspend fun regionAt(x: Int, y: Int, preferObject: Boolean): BooleanArray? = withContext(Dispatchers.Default) {
         val w = photo.width
         val h = photo.height
+        if (preferObject) {
+            // erasing: the object AI is best at single things (a hanging, frame, plant, lamp)
+            val obj = aiRegion(x, y)
+            val n = obj?.count { it } ?: 0
+            if (obj != null && n >= w * h / 1000 && n <= w * h * 0.35) return@withContext obj
+            // otherwise: the patch around the finger whose colour stands out from the wall
+            return@withContext labels?.let { objectOnSurface(it, w, h, x, y) }
+        }
         val lab = labels
         if (lab != null) {
             sceneRegion(lab, w, h, x, y)?.let { return@withContext it }
@@ -85,6 +93,34 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
             ai != null -> ai
             else -> null
         }
+    }
+
+    /**
+     * Something hanging on a wall (a weaving, a frame) that the room model counted as wall:
+     * the textured pixels around the tap, joined up.
+     */
+    private fun objectOnSurface(lab: ByteArray, w: Int, h: Int, x: Int, y: Int): BooleanArray? {
+        val cls = lab[y * w + x].toInt() and 0xFF
+        if (cls == 0) return null
+        val surface = RoomPainter.connectedRegion(BooleanArray(lab.size) { (lab[it].toInt() and 0xFF) == cls }, w, h, x, y)
+        // shadows on a wall are smooth; a weaving, a frame or a lamp is "busy" (texture) or
+        // much darker. Busy-ness = how much brightness varies in a small square.
+        val differs = RoomPainter.busyPixels(smoothed, w, h, r = 3, minStd = 9f)
+            .let { busy -> BooleanArray(lab.size) { surface[it] && busy[it] } }
+        val r = max(3, w / 150)
+        val joined = RoomPainter.erode(RoomPainter.dilate(differs, w, h, r), w, h, r)
+        var sx = x; var sy = y
+        if (!joined[y * w + x]) {
+            var found = false
+            loop@ for (d in 1..r * 2) for (dy in -d..d) for (dx in -d..d) {
+                val px = x + dx; val py = y + dy
+                if (px in 0 until w && py in 0 until h && joined[py * w + px]) { sx = px; sy = py; found = true; break@loop }
+            }
+            if (!found) return null
+        }
+        val region = RoomPainter.connectedRegion(joined, w, h, sx, sy)
+        val size = region.count { it }
+        return if (size >= w * h / 2000 && size <= w * h * 0.3) region else null
     }
 
     private fun sceneRegion(lab: ByteArray, w: Int, h: Int, x: Int, y: Int): BooleanArray? {
@@ -172,6 +208,6 @@ class MediaPipeWallFinder(context: Context, private val photo: Bitmap) : WallFin
 
 /** For the sample room the walls are known exactly, so no AI is needed. */
 class KnownRegionsFinder(private val regions: List<BooleanArray>, private val w: Int) : WallFinder {
-    override suspend fun regionAt(x: Int, y: Int): BooleanArray? =
+    override suspend fun regionAt(x: Int, y: Int, preferObject: Boolean): BooleanArray? =
         regions.firstOrNull { it[y * w + x] }
 }

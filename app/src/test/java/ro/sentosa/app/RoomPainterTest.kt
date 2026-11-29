@@ -118,3 +118,19 @@ class EdgeTest {
         assertEquals(16, RoomPainter.erode(RoomPainter.dilate(m, w, h, 2), w, h, 2).count { it })
     }
 }
+
+class BusyTest {
+    @Test
+    fun patternIsBusyButAShadowIsNot() {
+        // left half: smooth shadow gradient; right half: black/white stripes (a weaving)
+        val w = 40; val h = 10
+        val px = IntArray(w * h) { i ->
+            val x = i % w
+            val v = if (x < 20) 200 - x * 3 else if (x % 2 == 0) 30 else 220
+            (0xFF shl 24) or (v shl 16) or (v shl 8) or v
+        }
+        val busy = RoomPainter.busyPixels(px, w, h, r = 2, minStd = 9f)
+        assertTrue("shadow is smooth", !busy[5 * w + 8])
+        assertTrue("stripes are busy", busy[5 * w + 32])
+    }
+}

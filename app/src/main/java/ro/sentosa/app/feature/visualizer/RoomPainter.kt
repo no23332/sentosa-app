@@ -192,7 +192,7 @@ object RoomPainter {
      * sure-outside pixels close to it. A white wall next to a slightly warmer white ceiling
      * still gets a clean line.
      */
-    fun sharpenEdges(region: BooleanArray, smoothed: IntArray, w: Int, h: Int, band: Int): BooleanArray {
+    fun sharpenEdges(region: BooleanArray, smoothed: IntArray, w: Int, h: Int, band: Int, minContrast: Float = 24f): BooleanArray {
         val inner = erode(region, w, h, band)
         val outside = dilate(region, w, h, band).let { d -> BooleanArray(d.size) { !d[it] } }
         val win = band * 2
@@ -208,15 +208,36 @@ object RoomPainter {
                 inCnt[i] == 0 -> false
                 outCnt[i] == 0 -> true
                 else -> {
-                    var dIn = 0f; var dOut = 0f
+                    var dIn = 0f; var dOut = 0f; var contrast = 0f
                     for (k in 0..2) {
                         val v = (smoothed[i] shr chans[k]) and 0xFF
-                        dIn += kotlin.math.abs(v - inSum[k][i].toFloat() / inCnt[i])
-                        dOut += kotlin.math.abs(v - outSum[k][i].toFloat() / outCnt[i])
+                        val mIn = inSum[k][i].toFloat() / inCnt[i]
+                        val mOut = outSum[k][i].toFloat() / outCnt[i]
+                        dIn += kotlin.math.abs(v - mIn)
+                        dOut += kotlin.math.abs(v - mOut)
+                        contrast += kotlin.math.abs(mIn - mOut)
                     }
-                    dIn <= dOut
+                    // both sides look alike (white wall, white ceiling): pixel colours can't
+                    // tell them apart, so keep the model's smooth line instead of streaks
+                    if (contrast < minContrast) region[i] else dIn <= dOut
                 }
             }
+        }
+    }
+
+    /** Pixels whose surroundings vary in brightness (texture, patterns, object edges). */
+    fun busyPixels(smoothed: IntArray, w: Int, h: Int, r: Int, minStd: Float): BooleanArray {
+        val lum = IntArray(smoothed.size) { i ->
+            val c = smoothed[i]
+            (54 * ((c shr 16) and 0xFF) + 183 * ((c shr 8) and 0xFF) + 19 * (c and 0xFF)) shr 8
+        }
+        val sum = boxSum(lum, w, h, r)
+        val sumSq = boxSum(IntArray(lum.size) { lum[it] * lum[it] }, w, h, r)
+        val cnt = boxSum(IntArray(lum.size) { 1 }, w, h, r)
+        val limit = minStd * minStd
+        return BooleanArray(lum.size) { i ->
+            val m = sum[i].toFloat() / cnt[i]
+            sumSq[i].toFloat() / cnt[i] - m * m > limit
         }
     }
 

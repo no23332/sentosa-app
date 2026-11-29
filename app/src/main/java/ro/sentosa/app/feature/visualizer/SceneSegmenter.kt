@@ -29,8 +29,39 @@ class SceneSegmenter(context: Context) : AutoCloseable {
         Interpreter(buffer, Interpreter.Options().apply { numThreads = 4 })
     }
 
-    /** One class number per photo pixel (row by row). */
+    /**
+     * One class number per photo pixel (row by row). A wide photo would waste a third of the
+     * model's 512×512 input, so it is read as overlapping squares, each getting the full
+     * resolution; every pixel takes its answer from the square whose centre is nearest.
+     */
     fun labels(photo: Bitmap): ByteArray {
+        val w = photo.width
+        val h = photo.height
+        val long = max(w, h)
+        val short = minOf(w, h)
+        if (long <= short * 1.15f) return labelsOf(photo)
+        val horizontal = w >= h
+        val n = kotlin.math.ceil(long / (short * 0.8f)).toInt().coerceAtLeast(2)
+        val starts = IntArray(n) { ((long - short).toLong() * it / (n - 1)).toInt() }
+        val out = ByteArray(w * h)
+        for ((i, st) in starts.withIndex()) {
+            val crop = if (horizontal) Bitmap.createBitmap(photo, st, 0, short, short)
+            else Bitmap.createBitmap(photo, 0, st, short, short)
+            val lab = labelsOf(crop)
+            if (crop !== photo) crop.recycle()
+            // this square owns the pixels closer to its centre than to its neighbours'
+            val from = if (i == 0) 0 else (starts[i - 1] + st) / 2 + short / 2
+            val to = if (i == n - 1) long else (st + starts[i + 1]) / 2 + short / 2
+            for (a in from until to) for (b in 0 until short) {
+                val (x, y) = if (horizontal) a to b else b to a
+                val (cx, cy) = if (horizontal) (a - st) to b else b to (a - st)
+                out[y * w + x] = lab[cy * short + cx]
+            }
+        }
+        return out
+    }
+
+    private fun labelsOf(photo: Bitmap): ByteArray {
         val w = photo.width
         val h = photo.height
         val inTensor = interpreter.getInputTensor(0)
